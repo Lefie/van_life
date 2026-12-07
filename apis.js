@@ -1,5 +1,5 @@
-const url = `http://127.0.0.1:5001/api/`
-//const url = `https://vanlifebackend-production-5f4c.up.railway.app/api/`
+//const url = `http://127.0.0.1:5001/api/`
+const url = `https://vanlifebackend-production-5f4c.up.railway.app/api/`
 
 
 // handle vans
