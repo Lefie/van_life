@@ -1,0 +1,28 @@
+/* Van Life design tokens. Change a value here to change it everywhere. */
+:root {
+  /* Greens and neutrals */
+  --mist: #d9ead0;        /* panels and navigation */
+  --paper: #f3f8ee;       /* page background */
+  --white: #ffffff;       /* form fields only */
+  --ink: #14261b;         /* text, main buttons */
+  --ink-soft: #2b4735;    /* main button on hover */
+  --quiet: #4a5f50;       /* hints and dates */
+  --leaf: #2f6b3f;        /* success and focus rings */
+  --edge: #66805f;        /* field borders */
+  --line: #9db594;        /* dividing lines, never text */
+  --disabled: #dfe6da;    /* buttons that are sending */
+
+  /* Warm colors: one job each */
+  --red: #b3261e;         /* errors and deleting */
+  --red-deep: #7a1712;    /* text on rose */
+  --rose: #fce8e6;        /* behind error messages */
+  --sunset: #d9652b;      /* income */
+  --sunset-deep: #9c3f12; /* selected income bar */
+  --honey: #e3a21a;       /* ratings, never text */
+  --honey-edge: #8f6200;  /* star outlines */
+  --sand: #f0e7d4;        /* empty part of a rating bar */
+
+  /* Shape */
+  --radius: 12px;
+  --gap: 12px;
+}

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van Life design system</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+/* Layout for this page only */
+body { margin: 0; }
+.sec {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.lab {
+  flex: 1 1 260px;
+  background: var(--mist);
+  padding: clamp(18px,2.5vw,32px);
+}
+
+.lab p {
+  margin-top: 14px;
+  max-width: 22em;
+}
+
+.spec {
+  flex: 3 1 min(100%,540px);
+  min-width: 0;
+  padding: clamp(18px,2.5vw,32px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr));
+  gap: 28px 24px;
+}
+
+.set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 24px;
+  align-items: flex-end;
+}
+
+.set>div>.small {
+  margin-bottom: 10px;
+}
+
+.stack>*+* {
+  margin-top: 28px;
+}
+
+.vl .sec {
+  gap: var(--gap);
+  padding: 0 var(--gap) var(--gap);
+}
+
+.vl .mini * {
+  border-radius: 5px;
+}
+
+.vl .mini,
+.vl .mini div {
+  gap: 4px;
+}
+
+.vl .lab {
+  border-radius: var(--radius);
+}
+</style>
+</head>
+<body>
+<div class="vl" style="overflow:hidden"><div class="split"><div style="background:var(--mist);padding:clamp(18px,2.5vw,32px);min-height:520px;display:flex;flex-direction:column;justify-content:space-between;gap:48px"><p>vanlife design system</p>
+<h1 class="display">Side<br>by side</h1><p style="max-width:29em">Light green holds the words. Photos hold the feeling. They always sit next to each other, never on top.</p>
+</div>
+<img src="../assets/img5.png" alt="Green and white van beside a mountain lake" style="min-height:520px;height:100%;width:50%"></div>
+<section class="sec"><div class="lab"><h2 class="heading">Rules</h2><p>Five things that keep every page looking like the same place.</p>
+</div>
+<div class="spec"><ul style="font-size:23px;letter-spacing:-.025em;line-height:1.3"><li style="border-top:1px solid var(--line);padding:16px 0">Corners are 12 pixels everywhere. Only the save button is fully round.</li>
+<li style="border-top:1px solid var(--line);padding:16px 0">Blocks sit 12 pixels apart on the paper background. No shadows.</li>
+<li style="border-top:1px solid var(--line);padding:16px 0">No text on photos.</li>
+<li style="border-top:1px solid var(--line);padding:16px 0">Real photos only. No drawings, no color filters.</li>
+<li style="border-top:1px solid var(--line);padding:16px 0">One main button per panel.</li>
+</ul></div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Color</h2><p>Mostly green, with a few warm colors inspired by the sunsets in the photos. Each warm color has one job, so it always means the same thing.</p>
+</div>
+<div class="spec"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))"><div><div class="round" style="background:var(--mist);height:132px;padding:14px;color:var(--ink);"><div class="name">Mist</div>#D9EAD0</div>
+<p class="small" style="margin-top:10px">Panels, navigation and anything that sits beside a photo</p>
+</div>
+<div><div class="round" style="background:var(--paper);height:132px;padding:14px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)"><div class="name">Paper</div>#F3F8EE</div>
+<p class="small" style="margin-top:10px">Page background and van captions</p>
+</div>
+<div><div class="round" style="background:var(--white);height:132px;padding:14px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)"><div class="name">White</div>#FFFFFF</div>
+<p class="small" style="margin-top:10px">Form fields only</p>
+</div>
+<div><div class="round" style="background:var(--ink);height:132px;padding:14px;color:#fff;"><div class="name">Ink</div>#14261B</div>
+<p class="small" style="margin-top:10px">Text, main buttons, host sections</p>
+</div>
+<div><div class="round" style="background:var(--leaf);height:132px;padding:14px;color:#fff;"><div class="name">Leaf</div>#2F6B3F</div>
+<p class="small" style="margin-top:10px">Success and focus rings</p>
+</div>
+<div><div class="round" style="background:var(--quiet);height:132px;padding:14px;color:#fff;"><div class="name">Quiet</div>#4A5F50</div>
+<p class="small" style="margin-top:10px">Hints and dates</p>
+</div>
+<div><div class="round" style="background:var(--line);height:132px;padding:14px;color:var(--ink);"><div class="name">Line</div>#9DB594</div>
+<p class="small" style="margin-top:10px">Dividing lines, never text</p>
+</div>
+<div><div class="round" style="background:var(--edge);height:132px;padding:14px;color:#fff;"><div class="name">Edge</div>#66805F</div>
+<p class="small" style="margin-top:10px">Field borders</p>
+</div>
+<div><div class="round" style="background:var(--red);height:132px;padding:14px;color:#fff;"><div class="name">Red</div>#B3261E</div>
+<p class="small" style="margin-top:10px">Errors and deleting only</p>
+</div>
+<div><div class="round" style="background:var(--rose);height:132px;padding:14px;color:var(--ink);"><div class="name">Rose</div>#FCE8E6</div>
+<p class="small" style="margin-top:10px">Behind error messages, with deep red text #7A1712</p>
+</div>
+<div><div class="round" style="background:var(--sunset);height:132px;padding:14px;color:var(--ink);"><div class="name">Sunset</div>#D9652B</div>
+<p class="small" style="margin-top:10px">Income. Darker #9C3F12 for the selected bar</p>
+</div>
+<div><div class="round" style="background:var(--honey);height:132px;padding:14px;color:var(--ink);"><div class="name">Honey</div>#E3A21A</div>
+<p class="small" style="margin-top:10px">Ratings and reviews</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Type</h2><p>Familjen Grotesk throughout, in regular, medium and semibold. It is free to use.</p>
+</div>
+<div class="spec"><div style="border-top:1px solid var(--line);padding:18px 0 26px"><p class="small quiet" style="margin-bottom:10px">Display, 90 on desktop, 50 on phones. Home, van listing and van details</p>
+<div class="display">Out there is closer</div>
+</div>
+<div style="border-top:1px solid var(--line);padding:18px 0 26px"><p class="small quiet" style="margin-bottom:10px">Title, 64 / 40. One per page</p>
+<div class="title">Your listed vans</div>
+</div>
+<div style="border-top:1px solid var(--line);padding:18px 0 26px"><p class="small quiet" style="margin-bottom:10px">Heading, 36 / 28. Sections</p>
+<div class="heading">Own a van? Share the view.</div>
+</div>
+<div style="border-top:1px solid var(--line);padding:18px 0 26px"><p class="small quiet" style="margin-bottom:10px">Name, 23. Van names and prices</p>
+<div class="name">Modest Explorer</div>
+</div>
+<div style="border-top:1px solid var(--line);padding:18px 0 26px"><p class="small quiet" style="margin-bottom:10px">Body, 18. Everything else</p>
+<div class="">Rent the perfect van to make your perfect road trip.</div>
+</div>
+<div style="border-top:1px solid var(--line);padding:18px 0 26px"><p class="small quiet" style="margin-bottom:10px">Small, 16. Hints and labels. Nothing goes smaller</p>
+<div class="small">This is how the field looks while typing.</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Space</h2><p>Panels use 32 on desktop and 18 on phones. Blocks sit 12 apart.</p>
+</div>
+<div class="spec"><div class="set" style="gap:24px"><div><div style="width:4px;height:4px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">4</p>
+</div>
+<div><div style="width:8px;height:8px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">8</p>
+</div>
+<div><div style="width:12px;height:12px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">12</p>
+</div>
+<div><div style="width:16px;height:16px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">16</p>
+</div>
+<div><div style="width:24px;height:24px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">24</p>
+</div>
+<div><div style="width:32px;height:32px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">32</p>
+</div>
+<div><div style="width:48px;height:48px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">48</p>
+</div>
+<div><div style="width:80px;height:80px;background:var(--ink)"></div>
+<p class="small" style="margin-top:8px">80</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Layout</h2><p>Three page shapes cover the whole app. On phones each one stacks, with the green panel first.</p>
+</div>
+<div class="spec"><div class="grid"><div><div class="mini" style="display:flex;flex-wrap:nowrap;height:170px"><div style="flex:1;background:var(--mist)"></div>
+<img src="../assets/img5.png" alt="" style="flex:1;width:50%;height:100%"></div>
+<p class="small" style="margin-top:10px"><b style="font-weight:600">Half and half</b><br>Home, van details, booking, log in</p>
+</div>
+<div><div class="mini" style="display:flex;flex-wrap:nowrap;height:170px"><div style="flex:.9;background:var(--mist)"></div>
+<div style="flex:2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:83px 83px"><img src="../assets/img2.png" alt="" style="width:100%;height:83px"><img src="../assets/img3.png" alt="" style="width:100%;height:83px"><img src="../assets/img6.png" alt="" style="width:100%;height:83px"><img src="../assets/img4.png" alt="" style="width:100%;height:83px"></div>
+</div>
+<p class="small" style="margin-top:10px"><b style="font-weight:600">Panel and photos</b><br>Van listing, host profile</p>
+</div>
+<div><div class="mini" style="display:flex;flex-wrap:nowrap;height:170px"><div style="flex:.9;background:var(--mist)"></div>
+<div style="flex:2;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:20px"><div style="height:2px;background:var(--line);margin-bottom:28px"></div>
+<div style="height:2px;background:var(--line);margin-bottom:28px"></div>
+<div style="height:2px;background:var(--line);margin-bottom:28px"></div>
+<div style="height:2px;background:var(--line)"></div>
+</div>
+</div>
+<p class="small" style="margin-top:10px"><b style="font-weight:600">Panel and work</b><br>Dashboards, income, reviews, van forms</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="vl" style="overflow:hidden"><div class="round" style="margin:12px;background:var(--ink);color:#eff6e8;padding:clamp(18px,2.5vw,32px)"><h2 class="title" style="padding:40px 0 8px">Components</h2></div>
+<section class="sec"><div class="lab"><h2 class="heading">Navigation</h2><p>Sits inside the green panel, not in its own bar. The current page is semibold.</p>
+</div>
+<div class="spec"><div class="stack"><div class="round" style="background:var(--mist);padding:18px 24px"><div class="nav"><a class="logo" href="#">vanlife</a>
+<nav aria-label="Main"><a href="#" aria-current=page>Vans</a>
+<a href="#">About</a>
+<a href="#">Log in</a>
+</nav></div>
+</div>
+<div class="round" style="background:var(--mist);padding:18px 24px"><div class="nav"><a class="logo" href="#">vanlife</a>
+<nav aria-label="Main"><a href="#" aria-current=page>Dashboard</a>
+<a href="#">Vans</a>
+<a href="#">About</a>
+<button type="button">Log out</button>
+</nav></div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Buttons</h2><p>Say what happens: “Rent this van”, not “Submit”.</p>
+</div>
+<div class="spec"><div class="stack"><div class="set"><div><p class="small quiet">Main</p>
+<button type="button" class="btn " >Find your van <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+</div>
+<div><p class="small quiet">Hover</p>
+<button type="button" class="btn is-hover" >Find your van <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+</div>
+<div><p class="small quiet">Keyboard focus</p>
+<button type="button" class="btn is-focus" >Find your van <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+</div>
+<div><p class="small quiet">Sending</p>
+<button type="button" class="btn " disabled>Logging in…</button>
+</div>
+</div>
+<div class="set"><div><p class="small quiet">Second</p>
+<button type="button" class="btn second" >Edit van</button>
+</div>
+<div><p class="small quiet">Hover</p>
+<button type="button" class="btn second is-hover" >Edit van</button>
+</div>
+<div><p class="small quiet">Delete</p>
+<button type="button" class="btn danger" >Delete van</button>
+</div>
+<div><p class="small quiet">Hover</p>
+<button type="button" class="btn danger is-hover" >Delete van</button>
+</div>
+</div>
+<div class="set"><div><p class="small quiet">Link</p>
+<a href="#" class="link">View all</a>
+</div>
+<div><p class="small quiet">Back</p>
+<a href="#" class="link"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg> Back to simple vans</a>
+</div>
+<div><p class="small quiet">Save</p>
+<button type="button" class="heart" aria-pressed="false" aria-label="Save this van" style="position:static;box-shadow:inset 0 0 0 1px var(--line)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
+</div>
+<div><p class="small quiet">Saved</p>
+<button type="button" class="heart" aria-pressed="true" aria-label="Saved. Remove from saved vans" style="position:static;box-shadow:inset 0 0 0 1px var(--line)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Forms</h2><p>Every field has a visible label. Problems are explained under the field they belong to.</p>
+</div>
+<div class="spec"><div class="grid"><label class="field "><span>Email</span><input class="in" type="email" placeholder="you@example.com"></label>
+<label class="field "><span>Van name</span><input class="in is-focus" type="text" value="Modest Explorer"><small>This is how the field looks while typing.</small></label>
+<label class="field bad"><span>Price per day</span><input class="in" type="text" value="abc" aria-invalid="true"><small>Enter a number, such as 60.</small></label>
+<label class="field "><span>Type</span><select class="in"><option>Simple</option><option>Rugged</option><option>Luxury</option></select></label>
+<label class="field "><span>First day</span><input class="in" type="date" value="2027-06-12"></label>
+<label class="field "><span>Description</span><textarea class="in">Sleeps two, with a gas stove and a pop-up roof.</textarea></label>
+<label class="check"><input type="checkbox" checked> I want to rent out my van</label>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Messages</h2><p>Color, icon and words together, so nobody has to rely on color alone.</p>
+</div>
+<div class="spec"><div class="stack"><div class="msg ok" role="status"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m4 12.500 5.500 5.500L20 7"/></svg><p><b style="font-weight:600">Your trip is booked.</b><br>Modest Explorer, June 12 to June 15.</p>
+</div>
+<div class="msg no" role="alert"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16v1.500"/></svg><p><b style="font-weight:600">That didn’t go through.</b><br>Your van wasn’t updated. Check your connection and try again.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Van card</h2><p>Photo first, then name and price. Cards sit 12 pixels apart.</p>
+</div>
+<div class="spec"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px"><div class="card"><a href="#"><img src="../assets/img5.png" alt="Green and white van beside a mountain lake" style="object-position:50% 60%"><div class="cap"><div><div class="name">Green Wonder</div>Rugged</div>
+<div class="r"><div class="name">$70</div>a day</div>
+</div>
+</a>
+<button type="button" class="heart" aria-pressed="false" aria-label="Save this van" style=""><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
+</div>
+<div class="card"><a href="#"><img src="../assets/img2.png" alt="Cream camper van with its roof raised, by the sea" style="object-position:50% 60%"><div class="cap"><div><div class="name">Modest Explorer</div>Simple</div>
+<div class="r"><div class="name">$60</div>a day</div>
+</div>
+</a>
+<button type="button" class="heart" aria-pressed="true" aria-label="Saved. Remove from saved vans" style=""><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
+</div>
+<div class="card"><a href="#"><img src="../assets/img3.png" alt="Red camper van on a hillside with hot air balloons" style="object-position:50% 60%"><div class="cap"><div><div class="name">Reliable Red</div>Luxury</div>
+<div class="r"><div class="name">$100</div>a day</div>
+</div>
+</a>
+<button type="button" class="heart" aria-pressed="false" aria-label="Save this van" style=""><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Filters and tabs</h2><p>Filters narrow the van listing. Tabs move between dashboard pages.</p>
+</div>
+<div class="spec"><div class="stack"><div style="max-width:340px" role="group" aria-label="Filter vans by type"><button type="button" class="filter" aria-pressed="false">All vans<span aria-hidden="true"></span></button>
+<button type="button" class="filter" aria-pressed="false">Simple<span aria-hidden="true"></span></button>
+<button type="button" class="filter" aria-pressed="true">Rugged<span aria-hidden="true">●</span></button>
+<button type="button" class="filter" aria-pressed="false">Luxury<span aria-hidden="true"></span></button>
+</div>
+<nav class="tabs" aria-label="Host pages"><a href="#">Dashboard</a>
+<a href="#">Income</a>
+<a href="#" aria-current="page">Vans</a>
+<a href="#">Reviews</a>
+</nav><nav class="tabs" aria-label="Traveler pages"><a href="#" aria-current="page">Saved</a>
+<a href="#">Past trips</a>
+<a href="#">Upcoming</a>
+</nav></div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Lists</h2><p>For a host’s vans, trips and payments. A line above each row, no boxes.</p>
+</div>
+<div class="spec"><div><div class="rowitem"><img src="../assets/img6.png" alt="Blue and white camper van parked on grass"><div><div class="name">Beach Adventure</div>$80 a day</div>
+<div style="display:flex;gap:10px"><button type="button" class="btn second sm" >Edit</button>
+<button type="button" class="btn danger sm" >Delete</button>
+</div>
+</div>
+<div class="rowitem"><img src="../assets/img1.png" alt="Beige camper van with a surfboard on its raised roof"><div><div class="name">Dreamfinder</div>$65 a day</div>
+<div style="display:flex;gap:10px"><button type="button" class="btn second sm" >Edit</button>
+<button type="button" class="btn danger sm" >Delete</button>
+</div>
+</div>
+<div class="rowitem"><img src="../assets/img2.png" alt="Cream camper van with its roof raised, by the sea"><div><div class="name">Modest Explorer</div>June 12 to June 15</div>
+</div>
+<div class="rowitem" style="justify-content:space-between"><span class="name">$720</span><span class="quiet">January 12</span></div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Charts and reviews</h2><p>Sunset for money, honey for ratings, so each is easy to recognize. Example numbers.</p>
+</div>
+<div class="spec"><div class="grid" style="gap:40px 48px"><div><h3 class="heading" style="margin-bottom:22px">Income</h3><div role="img" aria-label="Example bar chart of income from January to June" style="display:flex;gap:8px;height:230px"><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%"><div style="width:100%;border-radius:12px 12px 0 0;height:34%;background:var(--sunset)"></div>
+<span class="small">Jan</span></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%"><div style="width:100%;border-radius:12px 12px 0 0;height:48%;background:var(--sunset)"></div>
+<span class="small">Feb</span></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%"><div style="width:100%;border-radius:12px 12px 0 0;height:40%;background:var(--sunset)"></div>
+<span class="small">Mar</span></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%"><div style="width:100%;border-radius:12px 12px 0 0;height:62%;background:var(--sunset)"></div>
+<span class="small">Apr</span></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%"><div style="width:100%;border-radius:12px 12px 0 0;height:74%;background:var(--sunset)"></div>
+<span class="small">May</span></div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%"><div style="width:100%;border-radius:12px 12px 0 0;height:86%;background:var(--sunset-deep)"></div>
+<span class="small">Jun</span></div>
+</div>
+</div>
+<div><h3 class="heading" style="margin-bottom:16px">Reviews</h3><div style="display:flex;align-items:center;gap:14px;margin-bottom:14px"><span class="title">4.0</span><span role="img" aria-label="4 out of 5 stars" style="display:flex;gap:3px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#e3a21a" stroke="#8f6200" stroke-width="1.3" stroke-linejoin="round"><path d="m12 2.800 2.850 5.900 6.450.850-4.750 4.500 1.200 6.450L12 17.350 6.250 20.500l1.200-6.450L2.700 9.550l6.450-.850Z"/></svg><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#e3a21a" stroke="#8f6200" stroke-width="1.3" stroke-linejoin="round"><path d="m12 2.800 2.850 5.900 6.450.850-4.750 4.500 1.200 6.450L12 17.350 6.250 20.500l1.200-6.450L2.700 9.550l6.450-.850Z"/></svg><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#e3a21a" stroke="#8f6200" stroke-width="1.3" stroke-linejoin="round"><path d="m12 2.800 2.850 5.900 6.450.850-4.750 4.500 1.200 6.450L12 17.350 6.250 20.500l1.200-6.450L2.700 9.550l6.450-.850Z"/></svg><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#e3a21a" stroke="#8f6200" stroke-width="1.3" stroke-linejoin="round"><path d="m12 2.800 2.850 5.900 6.450.850-4.750 4.500 1.200 6.450L12 17.350 6.250 20.500l1.200-6.450L2.700 9.550l6.450-.850Z"/></svg><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8f6200" stroke-width="1.3" stroke-linejoin="round"><path d="m12 2.800 2.850 5.900 6.450.850-4.750 4.500 1.200 6.450L12 17.350 6.250 20.500l1.200-6.450L2.700 9.550l6.450-.850Z"/></svg></span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:34px"><span style="width:58px;white-space:nowrap">5 stars</span><span style="flex:1;border-radius:7px;overflow:hidden;background:var(--sand);height:14px"><span style="display:block;height:14px;width:80%;background:var(--honey)"></span></span><span style="width:20px;text-align:right">4</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:34px"><span style="width:58px;white-space:nowrap">4 stars</span><span style="flex:1;border-radius:7px;overflow:hidden;background:var(--sand);height:14px"><span style="display:block;height:14px;width:40%;background:var(--honey)"></span></span><span style="width:20px;text-align:right">2</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:34px"><span style="width:58px;white-space:nowrap">3 stars</span><span style="flex:1;border-radius:7px;overflow:hidden;background:var(--sand);height:14px"><span style="display:block;height:14px;width:20%;background:var(--honey)"></span></span><span style="width:20px;text-align:right">1</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:34px"><span style="width:58px;white-space:nowrap">2 stars</span><span style="flex:1;border-radius:7px;overflow:hidden;background:var(--sand);height:14px"><span style="display:block;height:14px;width:0%;background:var(--honey)"></span></span><span style="width:20px;text-align:right">0</span></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:34px"><span style="width:58px;white-space:nowrap">1 star</span><span style="flex:1;border-radius:7px;overflow:hidden;background:var(--sand);height:14px"><span style="display:block;height:14px;width:20%;background:var(--honey)"></span></span><span style="width:20px;text-align:right">1</span></div>
+<div style="border-top:1px solid var(--line);margin-top:20px;padding-top:16px"><p><b style="font-weight:600">Guest name</b> <span class="quiet">January 3</span></p>
+<p style="margin-top:4px">Review text goes here, in the guest’s own words.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec"><div class="lab"><h2 class="heading">Empty, loading, error</h2><p>Each one says what is going on and gives a way forward.</p>
+</div>
+<div class="spec"><div class="grid"><div class="round" style="background:var(--mist);padding:24px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px"><div><h3 class="heading">No trips yet.</h3><p style="margin-top:10px">Vans you rent will show up here.</p>
+</div>
+<button type="button" class="btn " >Find your van <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+</div>
+<div role="status" aria-label="Loading vans"><div class="round" style="background:#dfe9d8;height:190px"></div>
+<div style="border-radius:6px;background:#dfe9d8;height:22px;width:60%;margin-top:16px"></div>
+<p style="margin-top:14px">Loading vans…</p>
+</div>
+<div class="err round" style="background:var(--rose);padding:24px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px"><div><h3 class="heading">We couldn’t load the vans.</h3><p style="margin-top:10px">Check your connection, then try again.</p>
+</div>
+<button type="button" class="btn second" >Try again</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</body>
+</html>
