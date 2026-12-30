@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
-import { Arrow } from "../landing/icons"
 import { Close } from "./icons"
 import feltVan from "../../assets/felt-van.png"
 
@@ -48,8 +47,8 @@ export default function LoginDialog({ open, onClose, vanName, trip }) {
             <div className="words">
                 <h2 className="heading" id="ask-title">Log in to begin your trip</h2>
                 <p>You’ll come straight back to {vanName} {trip.start ? "with your dates still picked." : "to pick your dates."}</p>
-                <Link className="btn" to="/login" state={{ trip }}>Log in <Arrow /></Link>
-                <Link className="btn second" to="/register" state={{ trip }}>Sign up <Arrow /></Link>
+                <Link className="btn" to="/login" state={{ trip }}>Log in</Link>
+                <Link className="btn second" to="/register" state={{ trip }}>Sign up</Link>
             </div>
         </dialog>
     )

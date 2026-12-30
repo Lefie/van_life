@@ -1,0 +1,293 @@
+/* Log in and sign up. Colors, type, buttons and fields come from design-system/. */
+
+.account {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.account .pic {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.account .pic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-position: 50% 62%;
+}
+
+.account .back {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  top: 20px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 4px 16px rgba(20,38,27,.22);
+  cursor: pointer;
+  transition: background-color var(--smooth);
+}
+
+.account .back:hover {
+  background: var(--mist);
+}
+
+/* the pale ring keeps the outline visible on dark parts of the photo */
+.account .back:focus-visible {
+  outline-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+
+.account .info {
+  display: grid;
+  grid-template: auto 1fr/minmax(0,1fr);
+  padding: 16px 28px;
+}
+
+.account .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  min-height: 48px;
+  font-size: 26px;
+  text-decoration: none;
+}
+
+.account .col {
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 0;
+}
+
+.account .heading {
+  font-size: 36px;
+  text-wrap: balance;
+}
+
+.account .heading:focus {
+  outline: none;
+}
+
+.account .lead {
+  margin: 8px 0 20px;
+  color: var(--quiet);
+  text-wrap: balance;
+}
+
+.account .form {
+  display: grid;
+  gap: 16px;
+}
+
+.account .btn {
+  justify-content: center;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.account .btn:disabled {
+  color: var(--ink)!important;
+}
+
+.account .field>span {
+  margin-bottom: 6px;
+}
+
+.account .field small {
+  margin: 0;
+  padding-top: 6px;
+  color: var(--red);
+  font-weight: 500;
+}
+
+/* Messages open and close instead of jumping in, see Reveal.jsx */
+.account .reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--smooth), opacity var(--smooth), visibility var(--smooth);
+}
+
+.account .reveal.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.account .reveal>div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.account .reveal .msg {
+  margin-bottom: 16px;
+}
+
+/* words that change in place fade in */
+.account .fresh {
+  animation: account-fresh var(--smooth);
+}
+
+@keyframes account-fresh {
+  from {
+    opacity: 0;
+  }
+}
+
+/* index.css still styles every input for the older pages */
+.account .in {
+  height: 56px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.account .field>.pw {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+
+.account .pw .in {
+  padding-right: 76px;
+}
+
+.account .show {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--smooth);
+}
+
+.account .show:hover {
+  background: var(--mist);
+}
+
+.account .other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+
+/* Rent a van or list my van */
+.account .who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.account .who legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 500;
+}
+
+.account .pick {
+  position: relative;
+  display: block;
+  padding: 13px 14px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  cursor: pointer;
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  transition: background-color var(--smooth), color var(--smooth), border-color var(--smooth), outline-color var(--smooth), outline-offset var(--smooth);
+}
+
+.account .pick:hover {
+  border-color: var(--ink);
+}
+
+.account .pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.account .pick:has(:focus-visible) {
+  outline-color: var(--leaf);
+  outline-offset: 3px;
+}
+
+.account .pick b {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.account .pick span {
+  font-size: 16px;
+  color: var(--quiet);
+  transition: color var(--smooth);
+}
+
+.account .pick:has(:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.account .pick:has(:checked) span {
+  color: var(--mist);
+}
+
+@media(max-width:760px) {
+  .account {
+    display: block;
+  }
+
+  .account .pic {
+    position: relative;
+    height: 270px;
+  }
+
+  .account .pic img {
+    object-position: 50% 67%;
+  }
+
+  .account .back {
+    left: 16px;
+    top: 16px;
+  }
+
+  .account .info {
+    padding: 8px 20px 32px;
+  }
+
+  .account .col {
+    max-width: none;
+    padding: 16px 0 0;
+  }
+
+  .account .heading {
+    font-size: 32px;
+  }
+}

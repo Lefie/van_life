@@ -1,104 +1,59 @@
-import React from "react";
-import { useState } from "react";
+import React, { useContext, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { login } from "../apis";
-import { useNavigate, useLocation } from "react-router-dom";
-import { useContext } from "react";
 import { UserLoginContext } from "../context/UserLoginContext";
-import { Link, NavLink } from "react-router-dom";
+import AccountPage, { Problem } from "../ui_components/account/AccountPage";
+import Field from "../ui_components/account/Field";
+import useAccountForm from "../ui_components/account/useAccountForm";
 
-export default function Login(){
-    const [loginData, setLoginData] = useState({
-        email:"",
-        password:""
-    })
+function explain(err) {
+    if (!err.status) return "We couldn’t connect. Check your connection, then try again."
+    if (err.status >= 500) return "We couldn’t log you in. Check your email and password, or try again in a moment."
+    return "That email and password don’t match. Check both and try again."
+}
 
-    const [error, setError] = useState()
-    const [submitting, setSubmitting] = useState(false)
+export default function Login() {
+    const { state } = useLocation()
     const navigate = useNavigate()
-    const location = useLocation()
-    console.log("log in page location state",location.state)
-    const prevAuthpath = location.state === ""? "/host":location.state
+    const { handleLogin } = useContext(UserLoginContext)
+    const [problem, setProblem] = useState(null)
+    const [submitting, setSubmitting] = useState(false)
+    const { errors, submit, clear } = useAccountForm(["email", "password"], send)
+
     // set when a visitor wanted to book a van, so they go back to it
-    const trip = location.state?.trip
-    const {handleLogin} = useContext(UserLoginContext)
-    
+    const trip = state?.trip
+    // AuthRequired sends the address of the page that needs an account
+    const wasStopped = typeof state === "string"
 
-    function updateInfo(e){
-        const value = e.target.value
-        const name = e.target.name
-        setLoginData(prev => ({
-            ...prev,
-            [name] : value
-        }))
-    }
-
-    function submitForm(formData){
+    async function send(values) {
+        setProblem(null)
         setSubmitting(true)
-        login(loginData)
-        .then(data => {
-            setError(null)
-            console.log("logging in",data)
-            const name = data["user"]["name"]
-            const isHost = data["user"]["isHost"]
-           
+        try {
+            const data = await login(values)
+            const { name, isHost } = data.user
             handleLogin(data)
-            if (trip) {
-                navigate(trip.to, { replace: true, state: { trip } })
-            // if the user is a host
-            }else if (!isHost){
-                navigate(`../${name}`)
-            }else {
-                navigate(`/host/${name}`)
-            }
-
-        })
-        .catch(err => {
-            console.log("here is the loggin error", err)
-            setError(err)
-        })
-        .finally(()=>{
-            setSubmitting(false) 
-        })
-
+            if (trip) navigate(trip.to, { replace: true, state: { trip } })
+            else navigate(isHost ? `/host/${name}` : `/${name}`)
+        } catch (err) {
+            setProblem(explain(err))
+        } finally {
+            setSubmitting(false)
+        }
     }
+
+    const lead = trip
+        ? `You’ll come straight back to ${trip.name ?? "the van"} ${trip.start ? "with your dates still picked." : "to pick your dates."}`
+        : wasStopped ? "You need to log in to see that page." : "See your trips and saved vans."
 
     return (
-        <>
-        <div className="login-form-container">
-            <div className="login-form">
-                {location && location.state && !trip ? <p className="error-msg"> you have to sign in first </p>:""}
-                <h1>Sign in to your account</h1>
-
-                {<p className="error-msg">{error && error.message}</p>}
-                
-                <form action={submitForm}>
-                    <input 
-                    className="email-input"
-                    onChange={updateInfo}
-                    name="email"
-                    type="email"
-                    value={`${loginData.email}`}
-                    placeholder="Email Address"
-                        />
-
-                    <input 
-                        className="password-input"
-                        onChange={updateInfo}
-                        name="password"
-                        type="password"
-                        value={`${loginData.password}`}
-                        placeholder="Password"
-                    />
-                
-                    <br/>
-
-                    <button disabled={submitting} type="submit" className="sign-in-btn main-button">
-                        {submitting ? "Signing you in":"sign in"}        
-                    </button>                    
-                </form>
-                <p>Don’t have an account? <Link className="link-to-register" to="../register" state={trip ? { trip } : undefined}><span className="login-create-msg">Create one now</span></Link></p>
-            </div>
-        </div>
-        </>
+        <AccountPage title={trip ? "Log in to begin your trip" : "Log in"} lead={lead} trip={trip}>
+            <Problem>{problem}</Problem>
+            <form className="form" noValidate onSubmit={submit}>
+                <Field name="email" label="Email" type="email" autoComplete="email" error={errors.email} onEdit={clear} />
+                <Field name="password" label="Password" type="password" autoComplete="current-password" error={errors.password} onEdit={clear} />
+                <button type="submit" className="btn" disabled={submitting}><span className="fresh" key={submitting}>{submitting ? "Logging in…" : "Log in"}</span></button>
+                <p className="other">New to vanlife? <Link className="link" to="/register" replace state={trip ? { trip } : undefined}>Create an account</Link></p>
+            </form>
+        </AccountPage>
     )
 }

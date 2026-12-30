@@ -48,7 +48,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  transition: background-color .25s ease;
+  transition: background-color var(--smooth);
 }
 
 .vanlist .sortbtn {
@@ -212,7 +212,7 @@
   border-radius: 50%;
   background: var(--white);
   cursor: pointer;
-  transition: background-color .25s ease, color .25s ease;
+  transition: background-color var(--smooth), color var(--smooth);
 }
 
 .vanlist .more:hover {

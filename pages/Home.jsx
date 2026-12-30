@@ -120,7 +120,7 @@ export default function Home() {
                             <h2 className="title">Own a van?<br />Share the view.</h2>
                             <div>
                                 <p className="intro">Rent it to travelers while it’s parked at home. You set the daily price.</p>
-                                <Link className="btn light" to={loginStatus && isHost ? `/host/${username}/vans/van/new` : "/register"}>List your van <Arrow /></Link>
+                                <Link className="btn light" to={loginStatus && isHost ? `/host/${username}/vans/van/new` : "/register"} state={loginStatus && isHost ? undefined : { host: true }}>List your van <Arrow /></Link>
                             </div>
                         </div>
                         <div data-r="owner" className="vw">

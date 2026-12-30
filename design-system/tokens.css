@@ -26,4 +26,13 @@
   /* Shape */
   --radius: 12px;
   --gap: 12px;
+
+  /* Motion: how long hovers and field highlights take */
+  --smooth: .6s cubic-bezier(.4,0,.2,1);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  :root {
+    --smooth: 0s;
+  }
 }

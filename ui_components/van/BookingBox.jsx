@@ -146,7 +146,7 @@ export default function BookingBox({ van, trip, entry }) {
                 open={asking}
                 onClose={() => setAsking(false)}
                 vanName={van.name}
-                trip={{ to: `/vans/${van._id}`, entry, start: first && toISO(first), end: last && toISO(last) }}
+                trip={{ to: `/vans/${van._id}`, name: van.name, entry, start: first && toISO(first), end: last && toISO(last) }}
             />
         </div>
     )

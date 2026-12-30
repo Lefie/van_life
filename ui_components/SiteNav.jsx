@@ -25,7 +25,7 @@ export default function SiteNav() {
                     {loginStatus && <Link to={isHost ? `/host/${username}` : `/${username}`}>Dash</Link>}
                     <NavLink to="/vans" end>Our vans</NavLink>
                     {(!loginStatus || hosting) &&
-                        <Link className="wide" to={hosting ? `/host/${username}/vans/van/new` : "/register"}>List your van</Link>}
+                        <Link className="wide" to={hosting ? `/host/${username}/vans/van/new` : "/register"} state={hosting ? undefined : { host: true }}>List your van</Link>}
                     {loginStatus
                         ? <button type="button" onClick={logout}>Log out</button>
                         : <Link to="/login">Get started</Link>}

@@ -52,7 +52,6 @@ export const UserLoginProvider = ({children}) => {
         if (token && userInfo && isTokenValid(token)) {
             // Token is valid, restore logged-in state
             const parsedUser = JSON.parse(userInfo);
-            console.log("parsed user", parsedUser)
             setLoginStatus(true);
             setIsHost(parsedUser.isHost || false);
             setUsername(parsedUser.name || "")
@@ -63,14 +62,12 @@ export const UserLoginProvider = ({children}) => {
     }, []); 
 
     function handleLogin(login_info){
-        console.log("login info", login_info, typeof login_info)
         let user= {
             "email":login_info.user["email"],
             "isHost":login_info.user["isHost"],
             "name":login_info.user["name"]
         }
         let user_info_str = JSON.stringify(user)
-        console.log("login function from context", user_info_str)
         const jwt_token = login_info["token"]
         setLoginStatus(true)
         if (login_info.user["isHost"] === true) {

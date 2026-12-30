@@ -168,7 +168,6 @@ export async function createVanByHost(van_data) {
 // handle user accounts
 export async function login(creds){
     const end_point = url + "users/login"
-    console.log(end_point, creds)
     const res = await fetch(end_point,{
         method:"POST",
         headers: {"Content-type": "application/json"},
@@ -180,7 +179,6 @@ export async function login(creds){
             message:`error logging in `,
             status: res.status
         }
-        console.log("Error from logging in")
         throw error_obj
     }
 
@@ -390,7 +388,6 @@ export async function remove_from_saved_vans(van_id) {
 export async function get_all_vans_saved_by_user() {
     const end_point = url+`saved_vans`
     const jwt_token = localStorage.getItem("jwt_token")
-    console.log("from api get_all_vans_saved_by_user, jwt token ", jwt_token)
     const res = await fetch(end_point, {
         headers: {
             Authorization:  `Bearer ${jwt_token}`

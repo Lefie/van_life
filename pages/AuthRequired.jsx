@@ -15,6 +15,7 @@ export default function AuthRequired(){
     }else{
         return <Navigate 
         to="/login"
+        replace
         state={location?.pathname}
          />
     }

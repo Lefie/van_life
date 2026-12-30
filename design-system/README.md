@@ -8,7 +8,7 @@ The look we call **Side by side**: light green holds the words, real photos hold
 | `tokens.css` | Colors, corner size and gap. Change a value here to change it everywhere. |
 | `components.css` | Styles for buttons, forms, cards and the rest. |
 
-The landing page, the van list and each van’s page load `tokens.css` and `components.css`. Other pages switch over as they are redesigned: put `class="vl"` on the page wrapper to use them.
+The landing page, the van list, each van’s page, log in and sign up load `tokens.css` and `components.css`. Other pages switch over as they are redesigned: put `class="vl"` on the page wrapper to use them.
 
 ## Rules
 
@@ -62,7 +62,8 @@ On phones each layout stacks, with the green panel first.
 
 | Layout | Pages |
 |---|---|
-| Half panel, half photo | Home, log in, sign up |
+| Half panel, half photo | Home |
+| Half photo, half form, full height, no menu or footer | Log in, sign up |
 | Wide photo, words and a green booking box | Van details and booking |
 | Type panel and a row of photos | Van listing |
 | Photo grid | One van type, host profile |
@@ -72,7 +73,7 @@ On phones each layout stacks, with the green panel first.
 
 - **Navigation** sits inside the green panel. The current page is semibold. The landing page is the one exception: it starts on the photo, and a bar fades in on scroll. The bar narrows toward the middle over the first screen of scrolling.
 - **Buttons** come in main, second and delete. Each has hover, keyboard focus and sending states.
-- **Fields** always have a visible label. Problems are explained under the field they belong to.
+- **Fields** always have a visible label. Passwords have a Show button. Problems are explained under the field they belong to.
 - **Messages** use color, icon and words together, so nobody has to rely on color alone.
 - **Footer** is a thin, pale green line with small, quiet text centered beneath it. It should never compete with the last section.
 - **Dialogs** open in the center and only after someone presses a button. The X, Escape and a click outside all close them, and the page stays where it was.
@@ -80,6 +81,8 @@ On phones each layout stacks, with the green panel first.
 - **Lists** have a line above each row, not a box around it.
 - **Charts** use Sunset for income and Honey for ratings.
 - **Empty, loading and error** areas say what is going on. Empty and error also offer a next step.
+
+**Motion** is slow and soft. Hovers and field highlights use `--smooth`, a little over half a second, and messages open into place. People who ask their device for less motion get none.
 
 Anything clickable is at least 44 pixels tall.
 
@@ -91,4 +94,4 @@ Anything clickable is at least 44 pixels tall.
 
 ## Before launch
 
-Forest, campfire and van interior photos in the mock-ups are stand-ins and are not in the app. Only use photos we have the rights to. The large landing photo is [by Chu CHU on Unsplash](https://unsplash.com/photos/blue-and-white-van-driving-on-a-forest-road-qWPerM8r1Q0), free to use under the Unsplash License. The other van photos in `assets` are about 880 pixels wide, so don’t use them full screen: a full-screen photo should be at least 2,400 pixels wide.
+Forest, campfire and van interior photos in the mock-ups are stand-ins and are not in the app. Only use photos we have the rights to. The large landing photo is [by Chu CHU on Unsplash](https://unsplash.com/photos/blue-and-white-van-driving-on-a-forest-road-qWPerM8r1Q0), free to use under the Unsplash License. So is the log in and sign up photo, [by Rikke Hembre on Unsplash](https://unsplash.com/photos/87poTIUi0Ws). The other van photos in `assets` are about 880 pixels wide, so don’t use them full screen: a full-screen photo should be at least 2,400 pixels wide.

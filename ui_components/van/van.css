@@ -30,7 +30,7 @@
   background: var(--paper);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color .25s ease;
+  transition: background-color var(--smooth);
 }
 
 .vanpage .save:hover {
@@ -139,7 +139,7 @@
   border-radius: 50%;
   background: none;
   cursor: pointer;
-  transition: background-color .25s ease;
+  transition: background-color var(--smooth);
 }
 
 .vanpage .month button:hover {
@@ -370,7 +370,7 @@ html:has(.vanpage .ask[open]) {
   border-radius: 50%;
   background: var(--paper);
   cursor: pointer;
-  transition: background-color .25s ease;
+  transition: background-color var(--smooth);
 }
 
 .vanpage .ask .x:hover {
@@ -386,6 +386,7 @@ html:has(.vanpage .ask[open]) {
 }
 
 .vanpage .ask .btn {
+  justify-content: center;
   width: 100%;
 }
 
