@@ -18,6 +18,8 @@ export default function Login(){
     const location = useLocation()
     console.log("log in page location state",location.state)
     const prevAuthpath = location.state === ""? "/host":location.state
+    // set when a visitor wanted to book a van, so they go back to it
+    const trip = location.state?.trip
     const {handleLogin} = useContext(UserLoginContext)
     
 
@@ -40,8 +42,10 @@ export default function Login(){
             const isHost = data["user"]["isHost"]
            
             handleLogin(data)
+            if (trip) {
+                navigate(trip.to, { replace: true, state: { trip } })
             // if the user is a host
-            if (!isHost){
+            }else if (!isHost){
                 navigate(`../${name}`)
             }else {
                 navigate(`/host/${name}`)
@@ -62,7 +66,7 @@ export default function Login(){
         <>
         <div className="login-form-container">
             <div className="login-form">
-                {location && location.state ? <p className="error-msg"> you have to sign in first </p>:""}
+                {location && location.state && !trip ? <p className="error-msg"> you have to sign in first </p>:""}
                 <h1>Sign in to your account</h1>
 
                 {<p className="error-msg">{error && error.message}</p>}
@@ -92,7 +96,7 @@ export default function Login(){
                         {submitting ? "Signing you in":"sign in"}        
                     </button>                    
                 </form>
-                <p>Don’t have an account? <Link className="link-to-register" to="../register"><span className="login-create-msg">Create one now</span></Link></p>
+                <p>Don’t have an account? <Link className="link-to-register" to="../register" state={trip ? { trip } : undefined}><span className="login-create-msg">Create one now</span></Link></p>
             </div>
         </div>
         </>

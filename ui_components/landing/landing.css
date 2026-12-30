@@ -38,24 +38,7 @@
   --q: 0;
   --n: 0;
   --b: 0;
-  --nav-on-photo: #14261b;
-  --photo-y: 44%;
-}
-
-/* On wide screens the navigation sits on dark trees instead of sky */
-@media(min-aspect-ratio: 5/4) {
-  .landing {
-    --nav-on-photo: #fff;
-    --photo-y: -19.5vw;
-  }
-}
-
-/* The bar stops growing at 1280px, so on very wide screens move the photo up
-   to keep the logo on the trees instead of the pale mountain */
-@media(min-width: 1700px) and (min-aspect-ratio: 5/4) {
-  .landing {
-    --photo-y: -23vw;
-  }
+  --nav-on-photo: #fff;
 }
 
 .landing .top {
@@ -66,16 +49,9 @@
 }
 
 .landing .top .nav {
-  width: calc(100% - 24px);
-  max-width: 1280px;
-  margin: 0 auto;
-  height: 60px;
-  padding: 0 20px;
-  border-radius: var(--radius);
-  flex-wrap: nowrap;
   color: var(--nav-on-photo);
   color: color-mix(in srgb,var(--ink) clamp(0%,calc((var(--b) - .4)*99999%),100%),var(--nav-on-photo));
-  transition: color .18s;
+  transition: color .18s, width .3s ease-out;
   background: rgba(243,248,238,calc(var(--b)*.96));
   -webkit-backdrop-filter: blur(calc(var(--b)*16px));
   backdrop-filter: blur(calc(var(--b)*16px));
@@ -124,11 +100,21 @@
 
 .landing .over img {
   border-radius: 0;
-  object-position: 50% var(--photo-y);
+  object-position: 50% 60%; /* keeps the van in view on phones and wide screens */
   width: 100%;
   height: 100%;
   transform: scale(calc(1 + .16*var(--q)));
   transform-origin: 62% 70%;
+}
+
+/* a soft shade behind the menu, so it reads over bright leaves */
+.landing .over::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 240px;
+  background: linear-gradient(rgba(8,40,24,.55),rgba(8,40,24,.36) 30%,rgba(8,40,24,.12) 65%,transparent);
+  pointer-events: none;
 }
 
 .landing .lead {
@@ -482,13 +468,6 @@
 
 .landing .sub {
   margin-top: 6px;
-}
-
-.landing .foot {
-  margin: 0 12px 12px;
-  padding-top: 24px;
-  padding-bottom: 24px;
-  font-size: 16px;
 }
 
 /* About: --w is how dark one word of the headline is */

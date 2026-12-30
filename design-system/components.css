@@ -102,6 +102,7 @@
   font-weight: 500!important;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
 }
 
 .vl .btn:hover,
@@ -387,17 +388,38 @@
   cursor: pointer;
 }
 
+/* the line draws in from the left and leaves to the right */
+.vl .nav nav a,
+.vl .nav nav button {
+  position: relative;
+}
+
+.vl .nav nav a:after,
+.vl .nav nav button:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .5s cubic-bezier(.3,.6,.2,1);
+}
+
+.vl .nav nav a:hover:after,
+.vl .nav nav button:hover:after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 .vl .nav a[aria-current] {
   font-weight: 600;
 }
 
-.vl .nav a:not(.logo):hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
 .vl .logo {
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: -.045em;
 }
@@ -446,4 +468,105 @@
 
 .vl .split>* {
   overflow: hidden;
+}
+
+/* Page frame: menu bar, panels and footer. Use class="vl page" on the page wrapper.
+   The landing page has its own, because its menu starts on the photo. */
+.vl.page {
+  --ph: clamp(18px,2.5vw,32px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.vl.page>main {
+  flex: 1;
+}
+
+.vl.page .p {
+  border-radius: var(--radius);
+  padding: var(--ph);
+}
+
+.vl.page .mist {
+  background: var(--mist);
+}
+
+.vl.page .dark {
+  background: var(--ink);
+  color: #eff6e8;
+}
+
+/* a pale line with quiet text centered beneath it */
+.vl .foot {
+  margin: 36px 12px 0;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--quiet);
+  font-size: 14px;
+  text-align: center;
+}
+
+.vl.page>.top {
+  position: sticky;
+  top: 12px;
+  z-index: 5;
+  margin: 12px 0;
+}
+
+.vl.page>.top .nav {
+  background: rgba(243,248,238,.96);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* the bar: --k is set while scrolling, see ui_components/SiteNav.jsx */
+.vl .top {
+  --full: min(100% - 24px,1280px);
+  --slim: min(var(--full),600px);
+  pointer-events: none;
+}
+
+.vl .top .nav {
+  width: calc(var(--full) - (var(--full) - var(--slim))*var(--k,0));
+  min-width: max-content;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 20px;
+  flex-wrap: nowrap;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(20,38,27,calc(var(--k,0)*.14));
+  transition: width .3s ease-out;
+  pointer-events: auto;
+}
+
+.vl .top nav {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+@media(max-width:760px) {
+  .vl .top {
+    --slim: min(var(--full),320px);
+  }
+
+  .vl .top .nav {
+    padding: 0 14px;
+  }
+
+  .vl .top nav {
+    gap: 0 16px;
+  }
+
+  .vl .top .wide {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .vl .btn,
+  .vl .nav nav a:after,
+  .vl .nav nav button:after {
+    transition: none;
+  }
 }

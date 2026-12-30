@@ -1,9 +1,10 @@
 
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom'
+import { Routes, Route, Link, Navigate } from 'react-router-dom'
 import Vans from './pages/Vans'
 import VanDetails from './pages/VanDetails'
 import Home from './pages/Home'
+import SmoothRouter from './ui_components/SmoothRouter'
 import BaseLayout from './pages/BaseLayout'
 import HostLayout from './pages/Host/HostLayout'
 import Dashboard from "./pages/Host/Dashboard"
@@ -38,7 +39,7 @@ function App() {
   
   return (
     
-    <BrowserRouter>
+    <SmoothRouter>
     <UserLoginProvider>
       <Routes>  
           <Route path="/" element={<BaseLayout />}>
@@ -76,7 +77,7 @@ function App() {
           </Route>
       </Routes>
       </UserLoginProvider>
-    </BrowserRouter>
+    </SmoothRouter>
   )
 }
 

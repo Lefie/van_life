@@ -1,0 +1,373 @@
+/* Van list. Colors, type, buttons and the page frame come from design-system/. */
+
+.vanlist .head {
+  margin: 0 12px;
+  padding: 44px var(--ph);
+}
+
+.vanlist .head p {
+  min-height: 1.45em;
+  margin-top: 18px;
+}
+
+.vanlist .head h1:focus {
+  outline: none;
+}
+
+.vanlist .head.cat {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding-top: 8px;
+}
+
+.vanlist .toall {
+  margin-bottom: 14px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .4s ease;
+}
+
+.vanlist .toall:hover {
+  text-decoration-color: currentColor;
+}
+
+.vanlist .toall svg {
+  transform: rotate(180deg);
+}
+
+/* Price menu */
+.vanlist .sort {
+  position: relative;
+}
+
+.vanlist .sort button {
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: background-color .25s ease;
+}
+
+.vanlist .sortbtn {
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  margin-right: -14px;
+  border-radius: var(--radius);
+}
+
+.vanlist .sortbtn strong {
+  font-weight: 500;
+}
+
+.vanlist .sort .sortbtn:hover,
+.vanlist .sort.open .sortbtn {
+  background: var(--mist);
+}
+
+.vanlist .sortbtn svg {
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+
+.vanlist .sort.open .sortbtn svg {
+  transform: rotate(180deg);
+}
+
+.vanlist .sortlist {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 8px);
+  right: -14px;
+  width: calc(100% + 14px);
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--mist);
+  box-shadow: 0 14px 36px rgba(20,38,27,.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2,.7,.2,1), visibility 0s .3s;
+}
+
+.vanlist .sort.open .sortlist {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.vanlist .sortlist button {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.vanlist .sortlist button:hover,
+.vanlist .sortlist button:focus-visible {
+  background: var(--paper);
+}
+
+.vanlist .sortlist button:focus-visible {
+  outline-offset: -3px;
+}
+
+.vanlist .sortlist [aria-checked=true] {
+  font-weight: 500;
+}
+
+.vanlist .sortlist [aria-checked=false] svg {
+  visibility: hidden;
+}
+
+/* One van */
+.vanlist .pic {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--mist);
+}
+
+.vanlist .pic img {
+  width: 100%;
+  height: 100%;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+
+.vanlist .vcard {
+  display: block;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.vanlist .vcard:hover img,
+.vanlist .vcard:focus-visible img {
+  transform: scale(1.04);
+}
+
+.vanlist .vcard:focus-visible {
+  outline-offset: -3px;
+}
+
+.vanlist .cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 20px;
+}
+
+.vanlist .cap>.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vanlist .cost {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vanlist .cost>span {
+  display: block;
+}
+
+/* A shelf: the type on the left, five vans that scroll sideways */
+.vanlist .shelf {
+  display: grid;
+  grid-template-columns: minmax(260px,1fr) minmax(0,3.2fr);
+  gap: 12px;
+  padding: 0 0 12px 12px;
+}
+
+.vanlist .label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.vanlist .label p {
+  margin-top: 12px;
+}
+
+.vanlist .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vanlist .more {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.vanlist .more:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.vanlist .strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-right: 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.vanlist .strip::-webkit-scrollbar {
+  display: none;
+}
+
+.vanlist .strip>* {
+  flex: 1 0 340px;
+  scroll-snap-align: start;
+}
+
+.vanlist .strip .pic {
+  height: 270px;
+}
+
+.vanlist .strip .cap {
+  padding-bottom: 12px;
+}
+
+/* One type, opened */
+.vanlist .all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(270px,1fr));
+  gap: 12px;
+  padding: 0 12px 24px;
+}
+
+.vanlist .all .pic {
+  aspect-ratio: 1.12;
+}
+
+.vanlist .others {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 12px 12px;
+}
+
+.vanlist .others a {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  text-decoration: none;
+}
+
+.vanlist .others a>span>span {
+  display: block;
+}
+
+.vanlist .others svg {
+  flex: none;
+  margin-bottom: 6px;
+  transition: transform .3s;
+}
+
+.vanlist .others a:hover svg {
+  transform: translateX(6px);
+}
+
+.vanlist .sorry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 12px 12px;
+}
+
+/* all five vans fit side by side */
+@media(min-width:2340px) {
+  .vanlist .more {
+    display: none;
+  }
+}
+
+@media(max-width:760px) {
+  .vanlist .head {
+    margin: 0 18px;
+    padding: 32px 0 28px;
+  }
+
+  .vanlist .head.cat {
+    padding-top: 0;
+  }
+
+  .vanlist .sortbtn {
+    margin: 0 0 0 -14px;
+  }
+
+  .vanlist .sortlist {
+    right: auto;
+    left: -14px;
+  }
+
+  .vanlist .shelf {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .vanlist .label {
+    gap: 16px;
+    margin-right: 12px;
+  }
+
+  .vanlist .more {
+    display: none;
+  }
+
+  .vanlist .strip>* {
+    flex-basis: 270px;
+  }
+
+  .vanlist .strip .pic {
+    height: 220px;
+  }
+
+  .vanlist .all {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vanlist .all .cap {
+    display: block;
+  }
+
+  .vanlist .all .name {
+    font-size: 18px;
+  }
+
+  .vanlist .all .cost {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .vanlist .pic img,
+  .vanlist .more,
+  .vanlist .sort button,
+  .vanlist .sort svg,
+  .vanlist .sortlist,
+  .vanlist .others svg {
+    transition: none;
+  }
+}

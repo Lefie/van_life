@@ -4,7 +4,7 @@ import { registration } from "../apis";
 import { useContext } from "react";
 import { UserLoginContext } from "../context/UserLoginContext";
 import { login } from "../apis";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 export default function Registration(){
     const [formData, setFormData] = useState({
@@ -17,6 +17,8 @@ export default function Registration(){
     const [successMsg, setSuccessMsg] = useState('')
     const {handleLogin} = useContext(UserLoginContext)
     const navigate = useNavigate()
+    // set when a visitor wanted to book a van, so they go back to it
+    const trip = useLocation().state?.trip
 
     async function handleSubmission(){
        
@@ -61,7 +63,9 @@ export default function Registration(){
                     const name = formData["name"]
                     console.log(name)
                     const isHost = data.user["isHost"]
-                    if (isHost) {
+                    if (trip) {
+                        navigate(trip.to, { replace: true, state: { trip } })
+                    }else if (isHost) {
                         navigate(`../host/${name}`)
                     }else{
                         navigate(`../${name}`)

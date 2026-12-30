@@ -22,10 +22,6 @@ body {
   width:15rem;
 }
 
-.profile-icon{
-  width:1.8em;
-}
-
 .menu_list {
   display: flex;
   flex-direction: row;
@@ -82,52 +78,6 @@ body {
 .van_img {
   width: 150px;
   border-radius: 5px;
-}
-
-.vans-main-container {
-  min-height: 75vh;
-  background-color: #FFF7ED;
-}
-
-.vans-container {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  flex-direction: row;
-  flex-grow: 1;
-  flex-wrap: wrap;
-  column-gap: 1rem;
-  row-gap: 1rem;
-  padding-bottom: 1rem;
-}
-
-.vans-main-container-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  row-gap:1rem;
-  padding-left:5rem;
-  margin-bottom: 1rem;
-}
-
-.vans-main-container-filter {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  column-gap: 1rem;
-  row-gap: 1rem;
-}
-
-
-.clear-filter {
-  cursor:pointer;
-  background-color: #FFF7ED;
-  border:none;
-  color: #4D4D4D;
-  font-size:0.9rem;
-  margin-left:0.5em;
-  align-self: center;
-  text-decoration: underline;
 }
 
 .van-desc {
@@ -190,11 +140,6 @@ body {
   margin-bottom: 1vh;
 }
 
-.vans-details-container {
-  min-height: 75vh;
-  background-color: #FFF7ED;
-}
-
 .vans-host-list {
   height: 75vh;
   background-color: #FFF7ED;
@@ -219,44 +164,6 @@ body {
 
 .vans-host-profile .van{
   margin:2em;
-}
-
-.van-img-details{
-  width:12rem;
-  border-radius: 1.5rem;
-}
-
-.van-details {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 90%;
-  margin:0 auto;
-}
-
-.van-details > button {
-  margin-left:-11em;
-  margin-top:2em;
-}
-
-.van-details-content {
-  margin-top:2.5em;
-  margin-bottom: 1em;
-  display: flex;
-  flex-direction: column;
-  align-items: left;
-  justify-content: space-between;
-  row-gap: 1.12rem;
-  max-width: 600px;
-  
-}
-
-.van-details-content > .price {
-  font-weight: 700;
-}
-
-.van-details-content > .price > span {
-  font-weight: 300;
 }
 
 .filter-btn {
@@ -736,40 +643,7 @@ input {
   margin-top:1em;
 }
 
-.rental-pop-up {
-  position: fixed;
-  top:10em;
-  width: 80vw;
-}
-
-.rental-pop-up-form {
-  padding:1rem;
-  min-width: 30em;
-  background-color: #ffefda;
-  border:2px solid #FF8C38;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap:1rem;
-  border-radius: 1rem;
-  position:relative;
-}
-
-.cancel-btn {
-  position:absolute;
-  right:1rem;
-  top:0.5rem;
-  margin-top:1rem;
-  border:none;
-  background-color:#FF8C38;
-  width:1.5rem;
-  height:1.5rem;
-  border-radius: 0.12rem;
-  color:white;
-  transition:background-color 0.8s, color 0.8s;
-}
-
-.book-btn, .add-van-submit-btn {
+.add-van-submit-btn {
   border:none;
   background-color:#FF8C38;
   width:5rem;
@@ -790,19 +664,6 @@ input {
 .add-van-submit-btn:active{
   background-color:#ffbb8e;
 }
-
-.book-btn:hover, .cancel-btn:hover{
-  background-color:#ff6d0b;
-  cursor:pointer;
-}
-
-.book-btn:active, .cancel-btn:active {
-  background-color:#ffbb8e;
-  cursor:pointer;
-}
-
-/* .cancel-btn:hover 
-.cancel-btn:active */
 
 .btn-edit {
   border:none;
@@ -998,21 +859,6 @@ input {
   margin-top:0.3em;
 }
 
-p.msg-display {
-  margin:0;
-}
-
-.heart-icon-style {
-  margin-top:0.5em;
-  font-size: 1.5rem;
-}
-
-.heart-icon-style:hover {
-  cursor: pointer !important;
-  color:red;
-  transition: 0.2s;
-}
-
 /* util */
 .bold {
   font-weight: bold;
@@ -1034,24 +880,9 @@ p.msg-display {
   display: none;
 }
 
-.success-btn, .fail-btn {
-  padding:0.2rem 0.5rem;
-  border:none;
-  border-radius: 1rem ;
-  width:5rem;
+/* Moving between screens, see ui_components/SmoothRouter.jsx */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .45s;
+  animation-timing-function: ease;
 }
-
-.success-btn {
-  background-color: #91e79f;
-  color:rgb(3, 80, 3);
-}
-
-.fail-btn {
-  background-color: #fc4444;
-  color:rgb(80, 3, 3);
-}
-
-.fail , .solid-heart{
-  color: #fc4444;
-}
-

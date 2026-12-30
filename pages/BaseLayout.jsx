@@ -4,14 +4,14 @@ import Footer from "../ui_components/Footer"
 import { Outlet, useLocation } from "react-router-dom";
 
 export default function BaseLayout() {
-    // the landing page brings its own navigation and footer
-    const isLanding = useLocation().pathname === "/"
+    // redesigned pages bring their own navigation and footer: home, the van list and each van
+    const isRedesigned = /^\/(vans(\/(?!hosts(\/|$))[^/]+)?\/?)?$/.test(useLocation().pathname)
 
     return (
         <>
-        {!isLanding && <Nav />}
+        {!isRedesigned && <Nav />}
         <Outlet />
-        {!isLanding && <Footer />}
+        {!isRedesigned && <Footer />}
         </>
     )
 }

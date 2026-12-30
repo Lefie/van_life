@@ -10,7 +10,6 @@ export const UserLoginProvider = ({children}) => {
     const [loginStatus, setLoginStatus] = useState(false)
     const [isHost, setIsHost] = useState(false)
     const [username, setUsername] = useState("")
-    const [jwtToken, setJwtToken] = useState(localStorage.getItem("jwt_token"))
     const navigate = useNavigate()
 
 
@@ -32,14 +31,17 @@ export const UserLoginProvider = ({children}) => {
         }
     }
 
-    
-    useEffect(()=>{
-        if (!isTokenValid(jwtToken)){
-            logout()
-            console.log("token removed")
-            navigate("/")
-        }
-    },[jwtToken])
+    function clearSession() {
+        localStorage.removeItem("userInfo")
+        localStorage.removeItem("jwt_token")
+        localStorage.removeItem("isLoggedin")
+    }
+
+    // drop an expired session before the first page shows, so public pages stay
+    // open and account pages ask to sign in
+    useState(() => {
+        if (!isTokenValid(localStorage.getItem("jwt_token"))) clearSession()
+    })
 
     // restore data from localstorage 
     useEffect(() => {
@@ -81,15 +83,13 @@ export const UserLoginProvider = ({children}) => {
        
     }
 
-    function logout() {
+    function logout(goHome = true) {
         console.log("logout function ")
         setLoginStatus(false)
-        localStorage.removeItem("userInfo")
-        localStorage.removeItem("jwt_token")
-        localStorage.removeItem("isLoggedin")
+        clearSession()
         setIsHost(false)
         setUsername("")
-        navigate("/")
+        if (goHome) navigate("/")
     }
 
     function getCurrentUser() {

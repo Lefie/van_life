@@ -1,0 +1,18 @@
+import React from "react"
+
+function Icon({ size = 20, children }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            {children}
+        </svg>
+    )
+}
+
+export const ArrowBack = () => <Icon><path d="M20 12H4M11 5l-7 7 7 7" /></Icon>
+export const Next = () => <Icon><path d="m9 5 7 7-7 7" /></Icon>
+export const Previous = () => <Icon><path d="m15 5-7 7 7 7" /></Icon>
+export const Close = () => <Icon><path d="M6 6l12 12M18 6 6 18" /></Icon>
+export const Tick = () => <Icon size={24}><path d="m4 12.5 5 5L20 6.5" /></Icon>
+export const Warning = () => <Icon size={22}><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></Icon>
+export const Card = () => <Icon size={22}><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18" /></Icon>
+export const Heart = () => <Icon><path d="M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.200-8.500 11.200-8.500 11.200Z" /></Icon>

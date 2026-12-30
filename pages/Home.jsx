@@ -2,14 +2,14 @@ import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from 
 import { Link, useNavigationType } from "react-router-dom";
 import { UserLoginContext } from "../context/UserLoginContext";
 import { getVans } from "../apis";
-import LandingNav from "../ui_components/landing/LandingNav";
+import SiteNav from "../ui_components/SiteNav";
 import PhotoWall from "../ui_components/landing/PhotoWall";
 import ThreeSteps from "../ui_components/landing/ThreeSteps";
 import AboutUs from "../ui_components/landing/AboutUs";
 import { chooseVans, typeName } from "../ui_components/landing/chooseVans";
 import { clamp, isFlat, revealOnEnter, useScrollPaint } from "../ui_components/landing/scroll";
 import { Arrow } from "../ui_components/landing/icons";
-import greenVan from "../assets/landing/green-van.jpg";
+import forestVan from "../assets/landing/forest-van.jpg";
 import lakeDusk from "../assets/landing/lake-dusk.jpg";
 import vanAtNight from "../assets/landing/van-at-night.jpg";
 import "../design-system/tokens.css";
@@ -76,7 +76,7 @@ export default function Home() {
 
     return (
         <div className="vl landing" ref={root}>
-            <LandingNav />
+            <SiteNav />
             <main>
                 <section className="stage" ref={stage}>
                     <div className="pin">
@@ -103,7 +103,7 @@ export default function Home() {
                             <PhotoWall status={data.status} vans={data.wall} picked={picked} onPick={setPicked} />
                         </div>
                         <div className="over" ref={photo}>
-                            <img src={greenVan} alt="Green and white camper van beside a mountain lake" />
+                            <img src={forestVan} alt="Green van on a sunlit forest road" />
                         </div>
                     </div>
                 </section>
@@ -130,7 +130,7 @@ export default function Home() {
                     </section>
                 </div>
             </main>
-            <footer className="p dark foot">© 2022 #VANLIFE</footer>
+            <footer className="foot">© 2022 #VANLIFE</footer>
         </div>
     )
 }

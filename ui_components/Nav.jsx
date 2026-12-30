@@ -1,6 +1,5 @@
 import React from "react";
 import logo from "../assets/logo.png"
-import profile from "../assets/profile.png"
 import { Link, NavLink } from "react-router-dom";
 import { useContext, useState, useEffect } from "react";
 import { UserLoginContext } from "../context/UserLoginContext";
@@ -45,9 +44,9 @@ export default function Nav() {
             <Link to="/"><img className="logo-img" src={logo} /> </Link>
             <div className={`menu_list`}>
                 {current_user &&  <NavLink style={({isActive}) => isActive ? styles : null} to={dash} >Dash</NavLink> }
-                <NavLink style={({isActive}) => isActive ? styles : null} to="vans">Vans</NavLink>
+                <NavLink style={({isActive}) => isActive ? styles : null} to="vans">Our vans</NavLink>
                 {loginStatus === true ? <button className="logout-btn" onClick={logout}>logout</button>: 
-                 <NavLink to="login"><img className="profile-icon" src={profile}/></NavLink> }
+                 <NavLink to="login">Get started</NavLink> }
                
             </div>
         </div>

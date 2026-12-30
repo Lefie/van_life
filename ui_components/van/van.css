@@ -1,0 +1,515 @@
+/* A van's page. Colors, type, buttons and the page frame come from design-system/. */
+
+.vanpage .photo {
+  position: relative;
+  overflow: hidden;
+  height: 62vh;
+  min-height: 380px;
+  margin: 0 12px;
+  border-radius: var(--radius);
+  background: var(--mist);
+}
+
+.vanpage .photo img {
+  width: 100%;
+  height: 100%;
+  object-position: 50% 60%;
+}
+
+.vanpage .save {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .25s ease;
+}
+
+.vanpage .save:hover {
+  background: var(--mist);
+}
+
+.vanpage .save path {
+  transition: fill .3s ease;
+}
+
+.vanpage .save[aria-pressed=true] path {
+  fill: currentColor;
+}
+
+/* Words on the left, the green box on the right */
+.vanpage .under {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(380px,440px);
+  gap: 48px;
+  align-items: start;
+  padding: 12px;
+}
+
+.vanpage .about {
+  padding: 24px var(--ph);
+}
+
+.vanpage .about .display {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.vanpage .about .text {
+  max-width: 30em;
+  margin: 26px 0 36px;
+}
+
+.vanpage .plain {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline transparent;
+  transition: text-decoration-color .4s ease;
+}
+
+.vanpage .plain:hover {
+  text-decoration-color: currentColor;
+}
+
+.vanpage .facts>div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 56px;
+  border-top: 1px solid var(--line);
+}
+
+.vanpage .facts dd {
+  text-align: right;
+}
+
+/* Booking */
+.vanpage .booking {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 200px;
+}
+
+.vanpage .booking h2:focus {
+  outline: none;
+}
+
+.vanpage .booking .btn {
+  width: 100%;
+}
+
+.vanpage .booking .btn:disabled {
+  color: var(--ink)!important;
+}
+
+.vanpage .booking .plain+.heading {
+  margin-top: 6px;
+}
+
+.vanpage .month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.vanpage .month button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background-color .25s ease;
+}
+
+.vanpage .month button:hover {
+  background: var(--paper);
+}
+
+.vanpage .month button:disabled {
+  opacity: .3;
+  background: none;
+  cursor: default;
+}
+
+.vanpage .cal {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  row-gap: 2px;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.vanpage .cal>span {
+  padding: 4px 0;
+  font-size: 16px;
+  color: var(--quiet);
+}
+
+.vanpage .day {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.vanpage .day:hover {
+  background: var(--paper);
+}
+
+.vanpage .day:focus-visible {
+  outline-offset: -3px;
+}
+
+.vanpage .day:disabled {
+  color: var(--quiet);
+  opacity: .5;
+  background: none;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.vanpage .day.mid {
+  border-radius: 0;
+  background: var(--paper);
+}
+
+.vanpage .day.end {
+  background: var(--ink);
+  color: #fff;
+}
+
+.vanpage .sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  min-height: 71px;
+  margin: 12px 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.vanpage .sum .amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vanpage .sum span span {
+  display: block;
+}
+
+.vanpage .booking .facts {
+  margin-top: 18px;
+}
+
+.vanpage .booking .facts>div {
+  min-height: 52px;
+}
+
+.vanpage .booking .facts+.sum {
+  margin-top: 0;
+}
+
+.vanpage .paycard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vanpage .booking .msg {
+  margin-bottom: 16px;
+}
+
+.vanpage .booking .small {
+  margin-top: 14px;
+}
+
+.vanpage .booked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.vanpage .booked .btn {
+  width: auto;
+}
+
+.vanpage .tick {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+
+.vanpage .swap {
+  animation: vanpage-swap .4s ease;
+}
+
+@keyframes vanpage-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Log in dialog */
+.vanpage .ask {
+  width: min(440px,calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 70px rgba(20,38,27,.3);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .3s ease, transform .3s ease, overlay .3s allow-discrete, display .3s allow-discrete;
+}
+
+.vanpage .ask::backdrop {
+  background: rgba(20,38,27,.5);
+  opacity: 0;
+  transition: opacity .3s ease, overlay .3s allow-discrete, display .3s allow-discrete;
+}
+
+.vanpage .ask[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.vanpage .ask[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .vanpage .ask[open] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .vanpage .ask[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* the page behind stays where it was */
+html:has(.vanpage .ask[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.vanpage .scene {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.vanpage .scene svg {
+  display: block;
+}
+
+.vanpage .scene img {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 150px;
+  margin-left: -75px;
+  border-radius: 0;
+  filter: drop-shadow(0 5px 4px rgba(20,38,27,.28));
+  animation: vanpage-arrive .9s cubic-bezier(.2,.7,.2,1) backwards;
+}
+
+@keyframes vanpage-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+
+.vanpage .ask .x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background-color .25s ease;
+}
+
+.vanpage .ask .x:hover {
+  background: var(--mist);
+}
+
+.vanpage .ask .words {
+  padding: 26px 28px 28px;
+}
+
+.vanpage .ask .words p {
+  margin: 10px 0 22px;
+}
+
+.vanpage .ask .btn {
+  width: 100%;
+}
+
+.vanpage .ask .btn+.btn {
+  margin-top: 10px;
+}
+
+/* More vans of the same type */
+.vanpage .alike {
+  margin: 12px;
+  padding-top: 44px;
+}
+
+.vanpage .alike .intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px 20px;
+  padding: 0 var(--ph) 22px;
+}
+
+.vanpage .alike .row {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+}
+
+.vanpage .alike .pic {
+  height: 210px;
+}
+
+/* Loading and errors */
+.vanpage .wait {
+  padding: 36px calc(var(--ph) + 12px);
+}
+
+.vanpage .sorry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 12px 12px;
+}
+
+@media(max-width:900px) {
+  .vanpage .under {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+
+  .vanpage .booking {
+    position: static;
+    min-height: 0;
+  }
+
+  .vanpage .alike .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:760px) {
+  .vanpage .photo {
+    height: 330px;
+    min-height: 0;
+  }
+
+  .vanpage .about {
+    padding: 20px 6px;
+  }
+
+  .vanpage .about .text {
+    margin: 18px 0 22px;
+  }
+
+  .vanpage .scene {
+    height: 170px;
+  }
+
+  .vanpage .scene img {
+    bottom: 10px;
+    width: 128px;
+    margin-left: -64px;
+  }
+
+  .vanpage .ask .words {
+    padding: 22px 20px 20px;
+  }
+
+  .vanpage .alike .intro {
+    padding: 0 6px 18px;
+  }
+
+  .vanpage .alike .pic {
+    height: 150px;
+  }
+
+  .vanpage .alike .cap {
+    display: block;
+  }
+
+  .vanpage .alike .name {
+    font-size: 18px;
+  }
+
+  .vanpage .alike .cost {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .vanpage .swap,
+  .vanpage .scene img {
+    animation: none;
+  }
+
+  .vanpage .ask,
+  .vanpage .ask::backdrop,
+  .vanpage .save,
+  .vanpage .save path,
+  .vanpage .day,
+  .vanpage .month button {
+    transition: none;
+  }
+}
