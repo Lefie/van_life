@@ -45,7 +45,6 @@ export default function Nav() {
             <Link to="/"><img className="logo-img" src={logo} /> </Link>
             <div className={`menu_list`}>
                 {current_user &&  <NavLink style={({isActive}) => isActive ? styles : null} to={dash} >Dash</NavLink> }
-                <NavLink style={({isActive}) => isActive ? styles : null} to="about">About</NavLink>
                 <NavLink style={({isActive}) => isActive ? styles : null} to="vans">Vans</NavLink>
                 {loginStatus === true ? <button className="logout-btn" onClick={logout}>logout</button>: 
                  <NavLink to="login"><img className="profile-icon" src={profile}/></NavLink> }

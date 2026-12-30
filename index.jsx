@@ -1,9 +1,8 @@
 
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom'
 import Vans from './pages/Vans'
 import VanDetails from './pages/VanDetails'
-import About from './pages/About'
 import Home from './pages/Home'
 import BaseLayout from './pages/BaseLayout'
 import HostLayout from './pages/Host/HostLayout'
@@ -46,7 +45,7 @@ function App() {
             <Route index element={<Home />} />
             <Route path="login" element={<Login />}/>
             <Route path="register" element={<Registration />} />
-            <Route path="about" element={<About />} />
+            <Route path="about" element={<Navigate to="/" replace />} />
             <Route path="vans" element={<Vans />} />
             <Route path="vans/:id" element={<VanDetails />} />
             <Route path="vans/hosts" element={<VansHostList />}/>
