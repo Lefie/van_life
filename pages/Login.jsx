@@ -41,9 +41,7 @@ export default function Login() {
         }
     }
 
-    const lead = trip
-        ? `You’ll come straight back to ${trip.name ?? "the van"} ${trip.start ? "with your dates still picked." : "to pick your dates."}`
-        : wasStopped ? "You need to log in to see that page." : "See your trips and saved vans."
+    const lead = !trip && wasStopped ? "You need to log in to see that page." : null
 
     return (
         <AccountPage title={trip ? "Log in to begin your trip" : "Log in"} lead={lead} trip={trip}>

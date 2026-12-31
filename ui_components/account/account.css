@@ -82,6 +82,10 @@
   outline: none;
 }
 
+.account .col > h1:not(:has(+ .lead)) {
+  margin-bottom: 20px;
+}
+
 .account .lead {
   margin: 8px 0 20px;
   color: var(--quiet);

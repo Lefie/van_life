@@ -119,7 +119,7 @@ function VanPage({ id }) {
                             </div>}
                         </dl>
                     </div>
-                    <BookingBox van={van} trip={trip} entry={entry} />
+                    <BookingBox van={van} host={owner} trip={trip} entry={entry} />
                 </div>
             </KeepSpot>
             {more.length > 0 && <section className="vanlist alike" aria-labelledby="alike">

@@ -34,7 +34,7 @@ export default function AccountPage({ title, lead, trip, children }) {
                 <Link className="logo" to="/" onClick={() => window.scrollTo(0, 0)}>vanlife</Link>
                 <div className="col">
                     <h1 className="heading" ref={heading} tabIndex={-1}><span className="fresh" key={title}>{title}</span></h1>
-                    <p className="lead"><span className="fresh" key={lead}>{lead}</span></p>
+                    {lead && <p className="lead"><span className="fresh" key={lead}>{lead}</span></p>}
                     {children}
                 </div>
             </div>

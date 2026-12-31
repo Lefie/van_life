@@ -5,7 +5,7 @@ import feltVan from "../../assets/felt-vans/driving.png"
 
 // Asks visitors to log in without taking them off the van's page.
 // trip travels along to the login page, which sends people back here.
-export default function LoginDialog({ open, onClose, vanName, trip }) {
+export default function LoginDialog({ open, onClose, trip }) {
     const dialog = useRef(null)
 
     useEffect(() => {
@@ -46,7 +46,6 @@ export default function LoginDialog({ open, onClose, vanName, trip }) {
             <button type="button" className="x" aria-label="Close" onClick={onClose}><Close /></button>
             <div className="words">
                 <h2 className="heading" id="ask-title">Log in to begin your trip</h2>
-                <p>You’ll come straight back to {vanName} {trip.start ? "with your dates still picked." : "to pick your dates."}</p>
                 <Link className="btn" to="/login" state={{ trip }}>Log in</Link>
                 <Link className="btn second" to="/register" state={{ trip }}>Sign up</Link>
             </div>

@@ -4,6 +4,14 @@
   --side: calc(var(--ph) + 12px);
 }
 
+.tripspage .pending {
+  padding-bottom: 28px;
+}
+
+.tripspage .undone {
+  padding: 28px var(--side) 0;
+}
+
 .tripspage .head {
   padding: 44px var(--side) 26px;
 }
@@ -19,6 +27,10 @@
   grid-template-rows: 1fr;
   margin: 0 var(--side);
   animation: trips-open .7s cubic-bezier(.4,0,.2,1);
+}
+
+.tripspage.cameback .now {
+  animation: none;
 }
 
 @keyframes trips-open {
@@ -132,8 +144,7 @@
   animation: trips-fade .8s ease;
 }
 
-.tripspage .canceled:focus,
-.tripspage .question .heading:focus {
+.tripspage .canceled:focus {
   outline: none;
 }
 
@@ -349,90 +360,6 @@
   font-size: 16px;
 }
 
-/* A trip's details */
-.tripspage .tdialog {
-  width: min(820px,calc(100vw - 36px));
-  max-width: none;
-  max-height: calc(100vh - 36px);
-  margin: auto;
-  padding: 0;
-  overflow: auto;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--mist);
-  color: var(--ink);
-  box-shadow: 0 24px 70px rgba(20,38,27,.35);
-  opacity: 0;
-  transform: translateY(18px) scale(.985);
-  transition: opacity .45s ease, transform var(--smooth), overlay .45s allow-discrete, display .45s allow-discrete;
-}
-
-.tripspage .tdialog::backdrop {
-  background: rgba(20,38,27,.62);
-  opacity: 0;
-  transition: opacity .45s ease, overlay .45s allow-discrete, display .45s allow-discrete;
-}
-
-.tripspage .tdialog[open] {
-  opacity: 1;
-  transform: none;
-}
-
-.tripspage .tdialog[open]::backdrop {
-  opacity: 1;
-}
-
-@starting-style {
-  .tripspage .tdialog[open] {
-    opacity: 0;
-    transform: translateY(18px) scale(.985);
-  }
-
-  .tripspage .tdialog[open]::backdrop {
-    opacity: 0;
-  }
-}
-
-/* the page behind stays where it was */
-html:has(.tripspage .tdialog[open]) {
-  overflow: hidden;
-  scrollbar-gutter: stable;
-}
-
-.tripspage .inside {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  min-height: 440px;
-}
-
-.tripspage .tdialog .pic {
-  position: relative;
-  overflow: hidden;
-}
-
-.tripspage .tdialog .pic img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-position: 50% 62%;
-}
-
-.tripspage .words {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  padding: 28px;
-}
-
-.tripspage .words .title {
-  margin: 0 48px 8px 0;
-  font-size: 42px;
-  overflow-wrap: anywhere;
-}
-
 .tripspage .facts {
   margin-bottom: 20px;
 }
@@ -454,42 +381,6 @@ html:has(.tripspage .tdialog[open]) {
   font-weight: 600;
 }
 
-.tripspage .tdialog .x {
-  position: absolute;
-  z-index: 2;
-  top: 16px;
-  right: 16px;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--paper);
-  cursor: pointer;
-  transition: background-color var(--smooth);
-}
-
-.tripspage .tdialog .x:hover {
-  background: var(--white);
-}
-
-.tripspage .actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 22px;
-}
-
-.tripspage .actions button {
-  padding: 0;
-  border: 0;
-  background: none;
-  text-decoration-line: underline;
-  cursor: pointer;
-}
-
 /* The question before canceling, on top of the trip's details */
 .tripspage .ask {
   width: min(440px,calc(100vw - 36px));
@@ -498,51 +389,6 @@ html:has(.tripspage .tdialog[open]) {
 
 .tripspage .ask::backdrop {
   background: rgba(20,38,27,.5);
-}
-
-.tripspage .question {
-  display: grid;
-  gap: 18px;
-  padding: 28px;
-}
-
-.tripspage .which {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px;
-  border-radius: var(--radius);
-  background: var(--mist);
-}
-
-.tripspage .which img {
-  flex: none;
-  width: 84px;
-  height: 64px;
-  border-radius: 8px;
-  object-position: 50% 62%;
-}
-
-.tripspage .which .name {
-  font-size: 18px;
-  overflow-wrap: anywhere;
-}
-
-.tripspage .question .msg {
-  padding: 14px;
-  animation: trips-fade .6s ease;
-}
-
-.tripspage .pair {
-  display: flex;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.tripspage .pair .btn {
-  flex: 1 1 0;
-  justify-content: center;
-  padding: 0 10px;
 }
 
 /* Loading: the felt van hops over pebbles */
@@ -929,38 +775,6 @@ html:has(.tripspage .tdialog[open]) {
   .tripspage .toy.past { width: 240px; }
 }
 
-@media(max-width:640px) {
-  .tripspage .inside {
-    grid-template-columns: minmax(0,1fr);
-  }
-
-  .tripspage .tdialog .pic {
-    height: 220px;
-  }
-
-  .tripspage .words {
-    gap: 20px;
-    padding: 22px 20px 20px;
-  }
-
-  .tripspage .words .title {
-    margin-right: 0;
-    font-size: 38px;
-  }
-
-  .tripspage .words .btn {
-    width: 100%;
-  }
-
-  .tripspage .actions {
-    justify-content: center;
-  }
-
-  .tripspage .question {
-    padding: 22px 20px 20px;
-  }
-}
-
 @media(max-width:560px) {
   .tripspage .set {
     grid-template-columns: minmax(0,1fr);
@@ -989,12 +803,11 @@ html:has(.tripspage .tdialog[open]) {
 
 @media(prefers-reduced-motion:reduce) {
   .tripspage .fade,
-  .tripspage .now,
-  .tripspage .canceled,
-  .tripspage .set>.leaving,
-  .tripspage .question .msg,
-  .tripspage .drive *,
-  .tripspage .away .car {
+.tripspage .now,
+.tripspage .canceled,
+.tripspage .set>.leaving,
+.tripspage .drive *,
+.tripspage .away .car {
     animation: none;
   }
 
@@ -1002,9 +815,7 @@ html:has(.tripspage .tdialog[open]) {
     display: none;
   }
 
-  .tripspage .tcard img,
-  .tripspage .tdialog,
-  .tripspage .tdialog::backdrop {
+.tripspage .tcard img {
     transition: none;
   }
 }

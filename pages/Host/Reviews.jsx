@@ -1,81 +1,51 @@
-import React from "react";
-import { useState } from "react";
-import  ReviewChart  from "../../ui_components/ReviewChart"
-import Rating from '@mui/material/Rating';
+import React, { useState } from "react"
+import { useOutletContext } from "react-router-dom"
+import NoVans from "../../ui_components/host/NoVans"
+import Stars from "../../ui_components/host/Stars"
+import { count } from "../../ui_components/host/hostData"
+import { SAMPLE_REVIEWS as reviews } from "../../ui_components/host/sampleData"
 
+const average = (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1)
 
+// Sample reviews for now. Pressing a row of the rating shows only those.
 export default function Reviews() {
-
-    function calculateAverageRating(reviewArr) {
-        let total = 0
-        if (reviewArr.length > 0) {
-            reviewArr.forEach((item) => {
-                total += item.rating
-            })
-            const res = (Math.round(total / reviewsData.length * 10) / 10).toFixed(1)
-            console.log(res)
-            return res
-        }else {
-            return 0
-        }
-    }
-    
-    const reviewsData = [
-        {
-            rating: 5,
-            name: "Elliot",
-            date: "January 3, 2023",
-            text: "The beach bum is such an awesome van! Such a comfortable trip. We had it for 2 weeks and there was not a single issue. Super clean when we picked it up and the host is very comfortable and understanding. Highly recommend!",
-            id: "1",
-        },
-        {
-            rating: 4,
-            name: "Sandy",
-            date: "December 12, 2022",
-            text: "This is our third time using the Modest Explorer for our travels and we love it! No complaints, absolutely perfect!",
-            id: "2",
-        },
-        {
-            rating: 3,
-            name: "Jelly",
-            date: "December 10, 2022",
-            text: "Wasn't the best experience. Have stayed at a cleaner place",
-            id: "3",
-        },
-        {
-            rating: 3,
-            name: "Neil",
-            date: "December 7, 2022",
-            text: "The staff is not as friendly. Overall a good experience though",
-            id: "4",
-        },
-    ]
-
-    const [reviewAvg, setReviewAvg] = useState( () => calculateAverageRating(reviewsData)) 
-   
+    const { vans, base } = useOutletContext()
+    const [only, setOnly] = useState(null)
+    if (vans.length === 0) return <NoVans to={`${base}/vans/van/new`} />
 
     return (
-        <>
-        <div className="van-details-container">
-        <div className="review-container-header">
-            <h1 className="your-reviews">Your reviews</h1>
-            <p className="last">last <span className="bold underline"> 30 days</span></p>
+        <div className="wrap rgrid">
+            <section className="pn" aria-label="Your rating">
+                <div className="score">
+                    <p className="huge">{average}</p>
+                    <div><Stars rating={average} size={24} /><p>{count(reviews.length, "review")}</p></div>
+                </div>
+                <div className="dist">
+                    {[5, 4, 3, 2, 1].map(rating => {
+                        const total = reviews.filter(review => review.rating === rating).length
+                        return (
+                            <button key={rating} type="button" aria-pressed={only === rating} aria-label={`${count(rating, "star")}, ${count(total, "review")}`} disabled={total === 0} onClick={() => setOnly(only === rating ? null : rating)}>
+                                <span>{count(rating, "star")}</span>
+                                <span className="tr"><i style={{ width: `${100 * total / reviews.length}%` }} /></span>
+                                <span className="n">{total}</span>
+                            </button>
+                        )
+                    })}
+                </div>
+                {only && <button type="button" className="link" onClick={() => setOnly(null)}>Show all reviews</button>}
+            </section>
+            <div>
+                {reviews.filter(review => !only || review.rating === only).map(review => (
+                    <article className="rev" key={review.id}>
+                        <div className="who">
+                            <h3 className="name">{review.name}</h3>
+                            <span className="quiet">{review.date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+                            <Stars rating={review.rating} size={18} />
+                        </div>
+                        <p className="t">{review.text}</p>
+                    </article>
+                ))}
+            </div>
         </div>
-        <p className="rating"><span className="bold score">{reviewAvg}</span>Overall Raitng</p>
-
-        <ReviewChart data={reviewsData} />
-        
-        <p className="bold reviews-header">Reviews({reviewsData.length})</p>
-            {reviewsData && reviewsData.length >0 && 
-                reviewsData.map((review)=>(<>
-                    <div className="review-content-box">
-                        <Rating defaultValue={review.rating} readOnly />
-                        <p className="bold">{review.name} <span className="gray normal">{review.date}</span></p>
-                        <p className="review-text">{review.text}</p>
-                    </div>
-                </>))
-            }
-        </div>
-        </>
     )
 }

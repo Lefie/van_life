@@ -234,10 +234,14 @@
   margin-top: 0;
 }
 
-.vanpage .paycard {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.vanpage .booking .field {
+  margin: 20px 0;
+}
+
+.vanpage .booking .field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
 }
 
 .vanpage .booking .msg {
@@ -385,8 +389,8 @@ html:has(.vanpage .ask[open]) {
   padding: 26px 28px 28px;
 }
 
-.vanpage .ask .words p {
-  margin: 10px 0 22px;
+.vanpage .ask .words h2 {
+  margin-bottom: 20px;
 }
 
 .vanpage .ask .btn {

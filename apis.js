@@ -1,5 +1,5 @@
-//const url = `http://127.0.0.1:5001/api/`
-const url = `https://vanlifebackend-production-5f4c.up.railway.app/api/`
+// The live server, unless VITE_API_URL points at another one, such as http://127.0.0.1:5001/api/
+const url = import.meta.env.VITE_API_URL ?? `https://vanlifebackend-production-5f4c.up.railway.app/api/`
 
 
 // handle vans
@@ -14,7 +14,6 @@ export async function getVans(){
         throw error_obj
     }
     const data = await res.json()
-    console.log(data.vans)
     return data.vans
 }
 
@@ -71,25 +70,6 @@ export async function getVansOwnedByEachHost(){
 }
 
 // allows host to retrieve a rental owned by host 
-export async function getVanHostId(id) {
-    const jwt_token = localStorage.getItem("jwt_token")
-    const end_point = url + `vans/${id}/host`
-    const res = await fetch(end_point, {
-        headers: {
-            Authorization:  `Bearer ${jwt_token}`
-        }
-    })
-    if (!res.ok) {
-        const error_obj = {
-            message:`error getting van by id by host `,
-            status: res.status
-        }
-        throw error_obj
-    }
-    const data = await res.json()
-    return data.van
-}
-
 export async function editVanByHost(data_update,id) {
     const jwt_token = localStorage.getItem("jwt_token")
     const end_point = url + `vans/${id}/host`
@@ -111,35 +91,13 @@ export async function editVanByHost(data_update,id) {
     }
 
     const data = await res.json()
-    console.log(data)
     return data
 }
 
-export async function deleteVanByHost(id) {
-    const jwt_token = localStorage.getItem("jwt_token")
-    const end_point = url + `vans/${id}/host`
-    const res = await fetch(end_point, {
-        method: "DELETE",
-        headers: {
-            Authorization:  `Bearer ${jwt_token}`
-        }
-    })
-
-    if (!res.ok) {
-        const error_obj = {
-            message:`error deleting a van rental listing `,
-            status: res.status
-        }
-        throw error_obj
-    }
-
-    const data = await res.json()
-    console.log(data)
-    return data
-}
+// reason is needed when travelers have booked or asked for the van. Returns { told: [names] }.
+export const deleteVanByHost = (id, reason) => call("DELETE", `vans/${id}/host`, { reason })
 
 export async function createVanByHost(van_data) {
-    console.log(van_data, typeof van_data)
     const jwt_token = localStorage.getItem("jwt_token")
     const end_point = url + `vans/van/host`
     const res = await fetch(end_point, {
@@ -160,7 +118,6 @@ export async function createVanByHost(van_data) {
     }
 
     const data = await res.json()
-    console.log(data)
     return data
 }
 
@@ -241,35 +198,37 @@ export async function get_list_of_hosts_names(){
     return data["result"]
 }
 
-// handle booking rentals 
-export async function book_rental(rental_obj) {
-    const jwt_token = localStorage.getItem("jwt_token")
-    const end_point = url + `rentals`
-    const res = await fetch(end_point, {
-        method: 'POST',
-        headers:{
-            "Content-Type":"application/json",
-            Authorization:  `Bearer ${jwt_token}`
+// Calls the server as whoever is logged in. Throws { message, status, code } when it says no.
+async function call(method, path, body) {
+    const res = await fetch(url + path, {
+        method,
+        headers: {
+            Authorization: `Bearer ${localStorage.getItem("jwt_token")}`,
+            ...(body && { "Content-Type": "application/json" }),
         },
-        body: JSON.stringify(rental_obj)
+        body: body && JSON.stringify(body),
     })
-    const data = await res.json()
-    if (data && data["success"] === "true"){
-        console.log(data)
-        console.log("rental added")
-        return data
-    }
-
-    if (!res.ok) {
-        const error_msg = data["error"]
-
-        const error_obj = {
-            message: error_msg,
-            status:res.status
-        }
-        return error_obj
-    }
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw { message: data.error, status: res.status, code: data.code }
+    return data
 }
+
+// ask a host for some days in their van: { van_id, startDate, endDate, note }
+export const send_request = (details) => call("POST", "requests", details)
+// the logged in traveler's requests that wait for an answer
+export const get_my_requests = async () => (await call("GET", "requests/mine")).requests
+export const cancel_request = (id) => call("DELETE", `requests/${id}`)
+// a host's yes or no
+export const answer_request = (id, accept) => call("POST", `requests/${id}/answer`, { accept })
+
+// a host calls off a trip in their van. The keys for reason are in updateWords.js
+export const host_cancel_rental = (id, reason) => call("POST", `rentals/${id}/host_cancel`, { reason })
+
+// { requests: [...], updates: [...] }
+export const get_inbox = () => call("GET", "inbox")
+export const get_inbox_count = async () => (await call("GET", "inbox/count")).count
+export const mark_inbox_read = () => call("POST", "inbox/read")
+export const close_update = (id) => call("DELETE", `inbox/${id}`)
 
 // the days a van is already taken: [{ start_date: "2027-01-04", end_date: "2027-01-08" }]
 export async function get_booked_dates(van_id) {
@@ -313,26 +272,11 @@ export async function get_upcoming_rentals() {
     }
 }
 
-// cancel a trip that hasn't started yet
-export async function cancel_rental(rental_id) {
-    const jwt_token = localStorage.getItem("jwt_token")
-    const res = await fetch(url + `rentals/${rental_id}`, {
-        method: "DELETE",
-        headers: {
-            Authorization:  `Bearer ${jwt_token}`
-        }
-    })
-    const data = await res.json()
+// every trip in the logged in host's vans, and who is on it
+export const get_host_rentals = async () => (await call("GET", "rentals/host")).rentals
 
-    if (!res.ok) {
-        const error_obj = {
-            message: data["error"],
-            status: res.status
-        }
-        return error_obj
-    }
-    return data
-}
+// cancel a trip that hasn't started yet
+export const cancel_rental = (id) => call("DELETE", `rentals/${id}`)
 
 // retrieval rental history by user id
 export async function get_rental_history(){

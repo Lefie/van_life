@@ -1,121 +1,79 @@
-import { useState, useEffect } from "react";
-import { NavLink, useParams, useLocation } from "react-router-dom";
-import { getVansOwnedByEachHost,get_user_info, get_list_of_hosts_names } from "../apis";
-import FilterBtn from "../ui_components/FilterBtn";
-import Nav from "../ui_components/Nav";
+import React, { useEffect, useState } from "react"
+import { Link, useParams } from "react-router-dom"
+import { getVansOwnedByEachHost, get_list_of_hosts_names } from "../apis"
+import SiteNav from "../ui_components/SiteNav"
+import KeepSpot from "../ui_components/vans/KeepSpot"
+import VanCard from "../ui_components/vans/VanCard"
+import { lowestPrice } from "../ui_components/vans/listing"
+import "../design-system/tokens.css"
+import "../design-system/components.css"
+import "../ui_components/vans/vans.css"
 
-
-export default function HostProfile() {
-    const [vanData, setVanData] = useState()
-    const [hostInfo, setHostInfo] = useState({name:""})
-    const [hostVans, setHostVans] = useState([])
-    const param = useParams()
-    const location = useLocation()
-    
-
-
-    useEffect(()=>{
-        async function getVanDataByEachHost(){
-            const data = await getVansOwnedByEachHost()     
-            console.log(data)
-            setVanData(data)
-        }
-
-        getVanDataByEachHost()
-        
-    },[])
-
-    useEffect(()=>{
-        if (location){
-            console.log("in location", location)
-            if (location.state) {
-                const {name} = location.state
-                console.log( name)
-                setHostInfo((prev)=>({
-                    ...prev,
-                    name:name,
-                }))
-            }
-        }
-    },[])
-
-    useEffect(() => {
-
-        async function findHostVans(hostInfo, vanData){
-            console.log(vanData)
-            const {name} = hostInfo
-            console.log(name)
-            const dataPromises = vanData.map(async(van)=>{
-                const hostId = van["_id"]
-                const hostInfo = await get_user_info(hostId)
-                return {
-                    ...van,
-                    host_name:hostInfo["name"]
-                }
-            })
-            const data = await Promise.all( dataPromises)
-            const res = data.filter(d => d.host_name === name)
-            console.log(res)
-            setHostVans(res[0]["vans"])
-        
-        }
-
-        if(hostInfo && vanData){
-            findHostVans(hostInfo, vanData)
-        }
-        
-    },[hostInfo, vanData])
-
-    return( 
-        <>
-        <div className="vans-host-profile">
-            <h1> Host Profile </h1>
-            <h2>{hostInfo["name"]}</h2>
-            <div className="host-vans">
-                {hostVans && hostVans.map(van => (
-                    <div className={"van"}>
-                        <NavLink to={`../vans/${van._id}`}>
-                            <img className="van_img" src={van.imageUrl} alt={`van ${van._id}`} />
-                            <div className="van-desc">
-                                <p className="van-name">{van.name}</p>
-                                <p className="van-price">${van.price}<span>/day</span></p>
-                            </div>
-                             <FilterBtn name={van.type}  />
-                        </NavLink>
-                    </div>
-                ))}
-
-                {
-                    hostVans && hostVans.length === 0 && (
-                        <div>
-                            <h2>{hostInfo["name"]} does not have any vans yet ! check back in later!</h2>
-                        </div>
-                    )
-                }
-             
-            </div>
-            
-        </div>
-        </>
-    )
+// The host's name in the address is all this page needs, so it can be opened
+// from a link or refreshed.
+async function loadHost(slug) {
+    const [hosts, vanData] = await Promise.all([get_list_of_hosts_names(), getVansOwnedByEachHost()])
+    if (!Array.isArray(hosts)) throw hosts
+    const matches = hosts.filter(host => host.name.toLowerCase() === slug.toLowerCase())
+    if (matches.length === 0) return null
+    const ids = matches.map(host => host._id)
+    return {
+        name: matches[0].name,
+        vans: vanData.filter(owner => ids.includes(owner._id)).flatMap(owner => owner.vans)
+    }
 }
 
-/*
-const displayVan = filtered_vans.map(van => (
-        <div className={"van"}>
-            <NavLink 
-                to={`${van._id}`} 
-                state={{
-                    search:searchParams.toString()
-                    }}>
-                <img className="van_img" src={van.imageUrl} alt={`van ${van._id}`} />
-                <div className="van-desc">
-                    <p className="van-name">{van.name}</p>
-                    <p className="van-price">${van.price}<span>/day</span></p>
-                </div>
-                <FilterBtn name={van.type}  />
-            </NavLink>
-        </div>
-    ))
+// Everything one host rents out, open to everyone.
+export default function HostProfile() {
+    const { name: slug } = useParams()
+    const [status, setStatus] = useState("loading")
+    const [host, setHost] = useState(null)
+    const [attempt, setAttempt] = useState(0)
 
-*/
+    useEffect(() => {
+        let current = true
+        setStatus("loading")
+        loadHost(slug)
+            .then(found => {
+                if (!current) return
+                setHost(found)
+                setStatus(found ? "ready" : "missing")
+            })
+            .catch(err => {
+                console.error(err)
+                if (current) setStatus("error")
+            })
+        return () => { current = false }
+    }, [slug, attempt])
+
+    const vans = status === "ready" ? host.vans : []
+    return (
+        <div className="vl page vanlist">
+            <SiteNav />
+            <main>
+                {(status === "loading" || status === "ready") && <div className="head">
+                    <h1 className="display">{status === "ready" ? `${host.name}’s vans` : "Vans"}</h1>
+                    <p role="status">
+                        {status === "loading" && "Loading the vans…"}
+                        {status === "ready" && (vans.length > 0
+                            ? `${vans.length} ${vans.length === 1 ? "van" : "vans"}, from $${lowestPrice(vans)}/day.`
+                            : "No vans listed right now.")}
+                    </p>
+                </div>}
+                {status === "missing" && <div className="p mist sorry" role="alert">
+                    <h1 className="heading">We couldn’t find a host with that name.</h1>
+                    <Link className="btn" to="/vans">See our vans</Link>
+                </div>}
+                {status === "error" && <div className="p mist sorry" role="alert">
+                    <h1 className="heading">We couldn’t load this host.</h1>
+                    <p>Check your connection, then try again.</p>
+                    <button type="button" className="btn" onClick={() => setAttempt(n => n + 1)}>Try again</button>
+                </div>}
+                {vans.length > 0 && <KeepSpot name={`host ${slug}`}>
+                    <div className="all">{vans.map(van => <VanCard key={van._id} van={van} />)}</div>
+                </KeepSpot>}
+            </main>
+            <footer className="foot">© 2022 #VANLIFE</footer>
+        </div>
+    )
+}

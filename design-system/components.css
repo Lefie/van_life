@@ -536,6 +536,22 @@
   backdrop-filter: blur(16px);
 }
 
+/* a number next to a menu word */
+.vl .badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
 /* the bar: --k is set while scrolling, see ui_components/SiteNav.jsx */
 .vl .top {
   --full: min(100% - 24px,1280px);
@@ -579,20 +595,44 @@
   }
 }
 
-/* three links and the logo on the smallest phones */
-@media(max-width:370px) {
+/* four links, a count and the logo on phones */
+@media(max-width:430px) {
+  .vl .top {
+    --full: calc(100% - 8px);
+  }
+
   .vl .top .nav {
     gap: 0 10px;
     padding: 0 8px;
   }
 
   .vl .top nav {
-    gap: 0 12px;
+    gap: 0 10px;
     font-size: 16px;
+  }
+
+  .vl .top .badge {
+    margin-left: 4px;
+    padding: 0 5px;
   }
 
   .vl .top .logo {
     font-size: 22px;
+  }
+}
+
+/* a host's menu goes under the logo on the narrowest phones */
+@media(max-width:374px) {
+  .vl .top .nav.hosting {
+    flex-wrap: wrap;
+    min-width: 0;
+    height: auto;
+    padding: 4px 10px;
+  }
+
+  .vl .top .nav.hosting nav {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 

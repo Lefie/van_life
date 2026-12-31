@@ -15,7 +15,7 @@ export default function CurrentTrip({ trip, onOpen }) {
                 {van && <span className="thumb"><img src={van.imageUrl} alt="" onError={(e) => { e.currentTarget.style.visibility = "hidden" }} /></span>}
                 <div className="who">
                     <p className="live">On the road now</p>
-                    <h2 className="heading">{van?.name ?? "Van no longer listed"}</h2>
+                    <h2 className="heading">{trip.name ?? "Van no longer listed"}</h2>
                     <p>{shortRange(first, last)}</p>
                 </div>
                 {van && <button type="button" className="btn" aria-haspopup="dialog" onClick={() => onOpen(trip)}>Trip details <Arrow /></button>}

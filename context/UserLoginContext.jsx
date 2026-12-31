@@ -72,7 +72,6 @@ export const UserLoginProvider = ({children}) => {
     }
 
     function logout(goHome = true) {
-        console.log("logout function ")
         setLoginStatus(false)
         clearSession()
         setIsHost(false)

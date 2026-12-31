@@ -1,23 +1,25 @@
 import React, { useContext, useEffect, useRef, useState } from "react"
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom"
+import { Link, useLocation, useNavigate, useNavigationType, useParams } from "react-router-dom"
 import { add_to_saved_vans, remove_from_saved_vans } from "../apis"
 import { UserLoginContext } from "../context/UserLoginContext"
 import SiteNav from "../ui_components/SiteNav"
+import { Arrow } from "../ui_components/landing/icons"
 import { isCalm } from "../ui_components/landing/scroll"
-import CancelDialog from "../ui_components/trips/CancelDialog"
 import CanceledNote from "../ui_components/trips/CanceledNote"
 import CurrentTrip from "../ui_components/trips/CurrentTrip"
 import { DrivingVan, ParkedVan } from "../ui_components/trips/FeltVans"
 import Gallery from "../ui_components/trips/Gallery"
 import SavedCard from "../ui_components/trips/SavedCard"
+import PendingList from "../ui_components/trips/PendingList"
 import TripCard from "../ui_components/trips/TripCard"
 import TripDialog from "../ui_components/trips/TripDialog"
 import { TABS, tabOf, withoutTab } from "../ui_components/trips/tabs"
 import { daysUntil, loadTrips, startsIn } from "../ui_components/trips/tripData"
-import KeepSpot from "../ui_components/vans/KeepSpot"
+import KeepSpot, { hasSpot } from "../ui_components/vans/KeepSpot"
 import "../design-system/tokens.css"
 import "../design-system/components.css"
 import "../ui_components/trips/trips.css"
+import "../ui_components/host/host.css"
 
 // A quick load shows no van at all. Once it is there, it gets time to arrive and drive off.
 const PATIENCE = 400
@@ -32,8 +34,11 @@ export default function Trips() {
     const home = withoutTab(pathname).replace(/\/$/, "")
     const { data: loaded, failed, phase, retry, goLogIn } = useTrips()
     const hearts = useHearts()
+    // going back returns to the same spot, so nothing may open and push the page down
+    const arrival = useNavigationType()
+    const [cameBack] = useState(() => arrival === "POP" && hasSpot("trips"))
 
-    // trips canceled since the page loaded, and the one still being told about
+    // trips and requests canceled since the page loaded, and the one still being told about
     const [canceled, setCanceled] = useState([])
     const [note, setNote] = useState(null)
     useEffect(() => setNote(null), [tab])
@@ -41,16 +46,15 @@ export default function Trips() {
     const data = loaded && {
         ...loaded,
         coming: loaded.coming?.filter(trip => !canceled.includes(trip.id)),
+        pending: loaded.pending?.filter(trip => !canceled.includes(trip.id)),
         saved: loaded.saved?.filter(van => !hearts.removed.includes(van._id)),
     }
 
     const [trip, setTrip] = useState(null)
     const [open, setOpen] = useState(false)
-    const [asking, setAsking] = useState(false)
     const show = (chosen) => { setNote(null); setTrip(chosen); setOpen(true) }
 
     function finishCancel(gone) {
-        setAsking(false)
         setOpen(false)
         setCanceled(list => [...list, gone.id])
         setNote(gone)
@@ -63,15 +67,20 @@ export default function Trips() {
         saved: (van) => ({ id: van._id, card: <SavedCard van={van} saved={!hearts.removed.includes(van._id)} failed={hearts.failed === van._id} onToggle={() => hearts.toggle(van._id)} /> }),
     }
 
-    return (
-        <div className="vl page tripspage">
+    const pending = tab === "coming" && data?.pending
+    // with requests waiting, "No trips yet" would only be in the way
+    const bare = pending?.length > 0 && data.coming?.length === 0
+
+    return (<>
+        <div className={`vl page tripspage${cameBack ? " cameback" : ""}`}>
             <SiteNav />
             <main>
-                <KeepSpot name="trips">
+                <KeepSpot name="trips" ready={ready}>
                     <div className="head">
                         <h1 className="display">Your trips</h1>
                         <p>{greeting(username, ready ? data : null)}</p>
                     </div>
+                    {ready && data?.calledOff && <CalledOff update={data.calledOff} />}
                     {ready && data?.now.map(item => <CurrentTrip key={item.id} trip={item} onOpen={show} />)}
                     <nav className="triptabs" aria-label="Your trips">
                         {TABS.map(({ key, label, path }) => (
@@ -85,15 +94,18 @@ export default function Trips() {
                         {note && tab === "coming" && <CanceledNote trip={note} onClose={() => setNote(null)} />}
                         {failed || !data[tab]
                             ? <Sorry tab={tab} onRetry={retry} />
-                            : <Gallery items={data[tab].map(cards[tab])} empty={<ParkedVan tab={tab}>{nothing(tab, data)}</ParkedVan>} />}
+                            : !bare && <Gallery items={data[tab].map(cards[tab])} empty={<ParkedVan tab={tab}>{nothing(tab, data)}</ParkedVan>} />}
+                        {pending?.length > 0 && <PendingList requests={pending} onOpen={show} />}
+                        {!failed && tab === "coming" && !data.pending && <p className="undone" role="alert">We couldn’t load your requests. Refresh the page to try again.</p>}
                     </div>}
                 </KeepSpot>
             </main>
-            <TripDialog trip={trip} open={open} onClose={() => setOpen(false)} onCancel={() => setAsking(true)} />
-            <CancelDialog trip={trip} open={asking} onKeep={() => setAsking(false)} onCanceled={finishCancel} onLoggedOut={goLogIn} />
             <footer className="foot">© 2022 #VANLIFE</footer>
         </div>
-    )
+        <div className="vl hostpage">
+            <TripDialog trip={trip} open={open} onClose={() => setOpen(false)} onCanceled={finishCancel} onLoggedOut={goLogIn} />
+        </div>
+    </>)
 }
 
 // Hearts on saved vans. Emptying one takes the van off the page at once, and it
@@ -175,6 +187,19 @@ function useTrips() {
     }
 
     return { ...state, retry, goLogIn }
+}
+
+// a host canceled something. The inbox says why.
+function CalledOff({ update }) {
+    const what = update.kind === "request_removed" ? "request for" : "trip in"
+    return (
+        <div className="vl hostpage">
+            <section className="wait2" aria-label="Changed trip">
+                <p><strong>Your {what} {update.van_name} is canceled.</strong></p>
+                <Link className="btn" to="/inbox">Read why <Arrow /></Link>
+            </section>
+        </div>
+    )
 }
 
 function Sorry({ tab, onRetry }) {

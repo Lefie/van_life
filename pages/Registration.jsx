@@ -78,12 +78,9 @@ export default function Registration() {
     }
 
     const title = trip ? "Sign up to begin your trip" : isHost ? "List your van" : "Create your account"
-    const lead = trip
-        ? `You’ll come straight back to ${trip.name ?? "the van"} ${trip.start ? "with your dates still picked." : "to pick your dates."}`
-        : isHost ? "Create an account, then add your van and set the daily price." : "Save the vans you like and book your next trip."
 
     return (
-        <AccountPage key="form" title={title} lead={lead} trip={trip}>
+        <AccountPage key="form" title={title} trip={trip}>
             <Problem>{problem}</Problem>
             <form className="form" noValidate onSubmit={submit}>
                 {!trip && <fieldset className="who">

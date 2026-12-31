@@ -366,3 +366,36 @@
     transition: none;
   }
 }
+
+/* one row for each host */
+.vanlist .hostnames {
+  margin: 0 12px 24px;
+  padding: 0 var(--ph);
+}
+
+.vanlist .hostnames a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  transition: padding var(--smooth);
+}
+
+.vanlist .hostnames a:hover {
+  padding-left: 12px;
+}
+
+.vanlist .head.lost {
+  display: grid;
+  justify-items: start;
+  gap: 32px;
+}
+
+@media (max-width: 760px) {
+  .vanlist .hostnames {
+    margin: 0 18px 24px;
+    padding: 0;
+  }
+}

@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
 import { isCalm } from "../landing/scroll"
-import { shortRange } from "../van/dates"
+import { dollars } from "../van/dates"
 import { Close, Tick } from "../van/icons"
 
-// Says a trip is canceled, until someone closes it.
+// Says a trip or a request is canceled, until someone closes it.
 export default function CanceledNote({ trip, onClose }) {
     const note = useRef(null)
 
@@ -32,7 +32,9 @@ export default function CanceledNote({ trip, onClose }) {
 
     return (
         <div className="canceled" role="status" tabIndex={-1} ref={note}>
-            <p><Tick /><span>{trip.van.name} is canceled. {shortRange(trip.first, trip.last)} is open again.</span></p>
+            <p><Tick /><span>{trip.when === "pending"
+                ? `Your request for ${trip.name} is canceled.`
+                : `Your trip in ${trip.name} is canceled.${trip.paid ? ` You’ll get ${dollars(trip.total)} back.` : ""}`}</span></p>
             <Link className="link" to="/vans">Find another van</Link>
             <button type="button" aria-label="Close this message" onClick={close}><Close /></button>
         </div>
