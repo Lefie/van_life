@@ -399,3 +399,21 @@
     padding: 0;
   }
 }
+
+/* one host's vans: photos and names line up with the heading */
+.vanlist .all.onehost {
+  padding: 0 calc(var(--ph) + 12px) 24px;
+  column-gap: 24px;
+}
+
+.vanlist .onehost .cap {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 760px) {
+  .vanlist .all.onehost {
+    padding: 0 18px 24px;
+    column-gap: 12px;
+  }
+}

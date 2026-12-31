@@ -4,12 +4,11 @@ import { dollars, shortDay, shortRange, today } from "../van/dates"
 const noYear = (text) => text.replace(/, \d{4}/g, "")
 
 // One van's month: every day of it, with its trips drawn over the days they take.
-export default function MonthCard({ van, trips, month, onOpen }) {
+export default function MonthCard({ van, trips, month, earned, onOpen }) {
     const year = month.getFullYear()
     const size = new Date(year, month.getMonth() + 1, 0).getDate()
     const lead = month.getDay()
     const now = today().getTime()
-    const earned = trips.filter(trip => trip.when === "past").reduce((sum, trip) => sum + trip.total, 0)
 
     const days = Array.from({ length: size }, (_, i) => {
         const day = new Date(year, month.getMonth(), i + 1)
@@ -33,14 +32,16 @@ export default function MonthCard({ van, trips, month, onOpen }) {
                 <h3 className="name">{van.name}</h3>
                 <p className="amt">{dollars(earned)}</p>
             </div>
-            <div className="wk" aria-hidden="true">{["S", "M", "T", "W", "T", "F", "S"].map((letter, i) => <span key={i}>{letter}</span>)}</div>
-            <div className="md" aria-hidden="true">{days}</div>
-            {trips.map(trip => (
-                <button type="button" className="vt" key={trip.id} onClick={() => onOpen(trip)}>
-                    <span className={trip.when === "past" ? "f1" : "p1"}>{trip.who}</span>
-                    <span>{trip.days === 1 ? shortDay(trip.first) : noYear(shortRange(trip.first, trip.last))}</span>
-                </button>
-            ))}
+            <div className="fade" key={month.getTime()}>
+                <div className="wk" aria-hidden="true">{["S", "M", "T", "W", "T", "F", "S"].map((letter, i) => <span key={i}>{letter}</span>)}</div>
+                <div className="md" aria-hidden="true">{days}</div>
+                {trips.map(trip => (
+                    <button type="button" className="vt" key={trip.id} onClick={() => onOpen(trip)}>
+                        <span className={trip.when === "past" ? "f1" : "p1"}>{trip.who}</span>
+                        <span>{trip.days === 1 ? shortDay(trip.first) : noYear(shortRange(trip.first, trip.last))}</span>
+                    </button>
+                ))}
+            </div>
         </article>
     )
 }

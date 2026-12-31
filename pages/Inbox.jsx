@@ -10,11 +10,13 @@ import RequestGroup from "../ui_components/inbox/RequestGroup"
 import Update from "../ui_components/inbox/Update"
 import { refreshInboxCount } from "../ui_components/inbox/inboxCount"
 import { listNames } from "../ui_components/inbox/updateWords"
+import { ParkedVan } from "../ui_components/trips/FeltVans"
 import { isCalm } from "../ui_components/landing/scroll"
 import { dollars, fromISO, shortRange } from "../ui_components/van/dates"
 import { Warning } from "../ui_components/van/icons"
 import "../design-system/tokens.css"
 import "../design-system/components.css"
+import "../ui_components/trips/trips.css"
 import "../ui_components/host/host.css"
 
 // how long something takes to fold away
@@ -161,7 +163,7 @@ export default function Inbox() {
                             <Update key={update._id} update={update} home={home} fresh={fresh.includes(update._id)} leaving={leaving.includes(update._id)} onClose={() => close(update._id)} />
                         ))}
                     </section>}
-                    {groups.length === 0 && inbox.updates.length === 0 && <div className="wrap"><p>Nothing new</p></div>}
+                    {groups.length === 0 && inbox.updates.length === 0 && <div className="tripspage"><ParkedVan tab="inbox">No messages</ParkedVan></div>}
                 </div>}
             </main>
             <Dialog open={asking} title="Decline this request?" busy={Boolean(busy)} onClose={() => setAsking(false)}>
@@ -184,7 +186,8 @@ export default function Inbox() {
     )
 }
 
-function summary({ requests }, news, isHost) {
+function summary({ requests, updates }, news, isHost) {
+    if (requests.length === 0 && updates.length === 0) return ""
     if (requests.length > 0) return requests.length === 1 ? "One request needs your answer." : `${requests.length} requests need your answer.`
     if (isHost) return "No requests waiting."
     return news > 0 ? `You have ${count(news, "new update")}.` : ""

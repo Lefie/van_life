@@ -3,8 +3,9 @@ import driving from "../../assets/felt-vans/driving.png"
 import noTrips from "../../assets/felt-vans/no-trips.png"
 import noSaved from "../../assets/felt-vans/no-saved-vans.png"
 import noPast from "../../assets/felt-vans/no-past-trips.png"
+import noMessages from "../../assets/felt-vans/no-messages.png"
 
-const STILL = { coming: noTrips, saved: noSaved, past: noPast }
+const STILL = { coming: noTrips, saved: noSaved, past: noPast, inbox: noMessages }
 
 // The felt van drives while things load, and drives off when they are ready.
 export function DrivingVan({ leaving, children }) {

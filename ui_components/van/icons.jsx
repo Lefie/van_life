@@ -19,3 +19,4 @@ export const Pen = () => <Icon><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500
 export const Plus = () => <Icon size={28}><path d="M12 5v14M5 12h14" /></Icon>
 export const Eye = () => <Icon size={22}><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z" /><circle cx="12" cy="12" r="3" /></Icon>
 export const Down = () => <Icon size={24}><path d="m5 9 7 7 7-7" /></Icon>
+export const Camera = () => <Icon size={40}><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.300 3.300 0 1 0 0-6.600 3.300 3.300 0 0 0 0 6.600Z" /></Icon>

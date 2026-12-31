@@ -21,7 +21,7 @@ export default function VanRegister() {
     return (
         <div className="fade sub">
             <BackLink to={list} />
-            <VanForm title="List a van" saveWord="List this van" onSave={save} onCancel={() => navigate(list)} />
+            <VanForm title="List a van" saveWord="List this van" onSave={save} />
         </div>
     )
 }

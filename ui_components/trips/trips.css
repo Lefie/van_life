@@ -661,6 +661,7 @@
 .tripspage .toy.coming { width: 244px; }
 .tripspage .toy.saved { width: 190px; }
 .tripspage .toy.past { width: 278px; }
+.tripspage .toy.inbox { width: 208px; }
 
 .tripspage .coming i:nth-of-type(1) { left: 16%; right: 20%; bottom: 17%; height: 20px; }
 .tripspage .coming i:nth-of-type(2) { left: 1%; right: 72%; bottom: 12%; height: 13px; }
@@ -668,6 +669,8 @@
 .tripspage .saved i:nth-of-type(1) { left: 6%; right: 5%; bottom: -6px; height: 18px; }
 .tripspage .past i:nth-of-type(1) { left: 24%; right: 2%; bottom: -6px; height: 18px; }
 .tripspage .past i:nth-of-type(2) { left: 1%; right: 76%; bottom: 3px; height: 12px; }
+.tripspage .inbox i:nth-of-type(1) { left: 30%; right: 5%; bottom: -6px; height: 18px; }
+.tripspage .inbox i:nth-of-type(2) { left: 4%; right: 66%; bottom: 4px; height: 13px; }
 
 .tripspage .parked p {
   margin-top: 22px;

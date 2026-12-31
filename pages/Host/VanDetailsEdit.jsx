@@ -27,7 +27,7 @@ export default function VanDetailsEdit() {
     return (
         <div className="fade sub">
             <BackLink to={from} />
-            <VanForm van={van} title="Edit your van" saveWord="Save changes" onSave={save} onCancel={() => navigate(from)} />
+            <VanForm van={van} title="Edit your van" saveWord="Save changes" onSave={save} />
         </div>
     )
 }

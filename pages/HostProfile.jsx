@@ -70,7 +70,7 @@ export default function HostProfile() {
                     <button type="button" className="btn" onClick={() => setAttempt(n => n + 1)}>Try again</button>
                 </div>}
                 {vans.length > 0 && <KeepSpot name={`host ${slug}`}>
-                    <div className="all">{vans.map(van => <VanCard key={van._id} van={van} />)}</div>
+                    <div className="all onehost">{vans.map(van => <VanCard key={van._id} van={van} />)}</div>
                 </KeepSpot>}
             </main>
             <footer className="foot">© 2022 #VANLIFE</footer>
