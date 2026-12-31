@@ -70,7 +70,7 @@ export default function VansDetailsHost() {
                         <div className="van-profile">
                             <FilterBtn  name={`${van.type}`}/>
                             <p className="van-name">{van.name}</p>
-                            <p>${van.price} / day</p>
+                            <p>${van.price}/day</p>
                         </div>
                 </div>
                     <div className="van-host-details-links">

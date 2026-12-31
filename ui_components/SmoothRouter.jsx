@@ -1,12 +1,13 @@
 import React, { startTransition, useLayoutEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { Router, UNSAFE_createBrowserHistory as createBrowserHistory } from "react-router-dom"
+import { withoutTab } from "./trips/tabs"
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-// Sorting stays on the same screen. Another address or van type is a new one.
+// Sorting and the Trips tabs stay on the same screen. Another address or van type is a new one.
 const screenOf = ({ pathname, search }) =>
-    pathname.replace(/(.)\/$/, "$1") + "?" + (new URLSearchParams(search).get("type") ?? "")
+    withoutTab(pathname).replace(/(.)\/$/, "$1") + "?" + (new URLSearchParams(search).get("type") ?? "")
 
 // Works like BrowserRouter, and cross-fades from one screen to the next.
 // The length of the fade is set in index.css.

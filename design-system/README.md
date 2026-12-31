@@ -8,14 +8,14 @@ The look we call **Side by side**: light green holds the words, real photos hold
 | `tokens.css` | Colors, corner size and gap. Change a value here to change it everywhere. |
 | `components.css` | Styles for buttons, forms, cards and the rest. |
 
-The landing page, the van list, each van’s page, log in and sign up load `tokens.css` and `components.css`. Other pages switch over as they are redesigned: put `class="vl"` on the page wrapper to use them.
+The landing page, the van list, each van’s page, the Trips page, log in and sign up load `tokens.css` and `components.css`. Other pages switch over as they are redesigned: put `class="vl"` on the page wrapper to use them.
 
 ## Rules
 
 1. Corners are 12 pixels everywhere. Only small icon buttons are fully round.
 2. Blocks sit 12 pixels apart on the paper background. Only things that float, like the menu bar and dialogs, have a shadow.
-3. No text on photos.
-4. Real photos only. No drawings, no color filters. The one exception is the felt van in the log in dialog.
+3. No text on photos. The one exception is the cards on the Trips page, where a dark green fade keeps the words readable.
+4. Real photos only. No drawings, no color filters. The one exception is the felt van, in the log in dialog and when the Trips page is loading or a tab is empty.
 5. One main button per panel.
 
 ## Color
@@ -67,7 +67,8 @@ On phones each layout stacks, with the green panel first.
 | Wide photo, words and a green booking box | Van details and booking |
 | Type panel and a row of photos | Van listing |
 | Photo grid | One van type, host profile |
-| Panel and work area | Host and traveler dashboards, income, reviews, van forms |
+| Tabs and a gallery of photo cards, all the same size | Trips |
+| Panel and work area | Host dashboard, income, reviews, van forms |
 
 ## Components
 
@@ -78,6 +79,11 @@ On phones each layout stacks, with the green panel first.
 - **Footer** is a thin, pale green line with small, quiet text centered beneath it. It should never compete with the last section.
 - **Dialogs** open in the center and only after someone presses a button. The X, Escape and a click outside all close them, and the page stays where it was.
 - **Filters** narrow the van listing. **Tabs** move between dashboard pages.
+- **Trip cards** show a name, dates with the year and one fact over the photo. A trip opens its details in a dialog. A saved van goes to its page. A card that is removed fades out, then the others slide over.
+- **A trip under way** sits above the tabs in a green card with a small photo and one solid progress bar, whatever its length.
+- **Canceling** asks once in a small dialog, with “Keep my trip” as the main button. The message afterwards stays until someone closes it or moves on.
+- **Prices** always read "$80/day" with a slash and no spaces, never "a day" or "per day".
+- **Dates** on the Trips page are short: "Jan 11 – 15, 2027".
 - **Lists** have a line above each row, not a box around it.
 - **Charts** use Sunset for income and Honey for ratings.
 - **Empty, loading and error** areas say what is going on. Empty and error also offer a next step.

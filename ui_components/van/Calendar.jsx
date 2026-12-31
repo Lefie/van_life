@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { fullDay, monthName, today } from "./dates"
+import { fullDay, isTaken, monthName, today } from "./dates"
 import { Next, Previous } from "./icons"
 
 const WEEK = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
@@ -13,14 +13,16 @@ function firstMonth(now) {
 }
 
 // first and last are the chosen days. The first click picks a first day, the next one a last day.
-export default function Calendar({ first, last, onChange }) {
+// booked lists the trips that already have this van.
+export default function Calendar({ first, last, booked, onChange }) {
     const now = today()
     const [month, setMonth] = useState(() => first ? monthOf(first) : firstMonth(now))
 
     const move = (by) => setMonth(m => new Date(m.getFullYear(), m.getMonth() + by, 1))
 
     function pick(day) {
-        if (!first || last || day < first) onChange(day, null)
+        // a trip can't run through days someone else has, so that click starts a new one
+        if (!first || last || day < first || isTaken(booked, first, day)) onChange(day, null)
         else onChange(first, day)
     }
 
@@ -36,6 +38,7 @@ export default function Calendar({ first, last, onChange }) {
                 {Array.from({ length: daysIn(month) }, (_, i) => {
                     const day = new Date(month.getFullYear(), month.getMonth(), i + 1)
                     const isEnd = +day === +first || +day === +last
+                    const taken = isTaken(booked, day)
                     const isBetween = first && last && day > first && day < last
                     return (
                         <button
@@ -43,8 +46,8 @@ export default function Calendar({ first, last, onChange }) {
                             type="button"
                             className={`day ${isEnd ? "end" : isBetween ? "mid" : ""}`}
                             style={i === 0 ? { gridColumnStart: day.getDay() + 1 } : undefined}
-                            disabled={day <= now}
-                            aria-label={fullDay(day)}
+                            disabled={day <= now || taken}
+                            aria-label={fullDay(day) + (taken && day > now ? ", already booked" : "")}
                             aria-pressed={Boolean(isEnd || isBetween)}
                             onClick={() => pick(day)}
                         >

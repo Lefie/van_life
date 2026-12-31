@@ -6,7 +6,7 @@ import { clamp, isCalm, useScrollPaint } from "./landing/scroll"
 // The menu on every redesigned page. It draws in toward the middle over the
 // first screen of scrolling, and widens again on the way back to the top.
 export default function SiteNav() {
-    const { loginStatus, isHost, username, logout } = useContext(UserLoginContext)
+    const { loginStatus, isHost, username, home, logout } = useContext(UserLoginContext)
     const hosting = loginStatus && isHost
     const bar = useRef(null)
 
@@ -20,9 +20,11 @@ export default function SiteNav() {
     return (
         <header className="top" ref={bar}>
             <div className="nav">
-                <Link className="logo" to="/" onClick={() => window.scrollTo(0, 0)}>vanlife</Link>
+                <Link className="logo" to={home} onClick={() => window.scrollTo(0, 0)}>vanlife</Link>
                 <nav aria-label="Main">
-                    {loginStatus && <Link to={isHost ? `/host/${username}` : `/${username}`}>Dash</Link>}
+                    {loginStatus && (isHost
+                        ? <Link to={home}>Dash</Link>
+                        : <NavLink to={home}>Trips</NavLink>)}
                     <NavLink to="/vans" end>Our vans</NavLink>
                     {(!loginStatus || hosting) &&
                         <Link className="wide" to={hosting ? `/host/${username}/vans/van/new` : "/register"} state={hosting ? undefined : { host: true }}>List your van</Link>}

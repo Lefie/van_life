@@ -271,6 +271,20 @@ export async function book_rental(rental_obj) {
     }
 }
 
+// the days a van is already taken: [{ start_date: "2027-01-04", end_date: "2027-01-08" }]
+export async function get_booked_dates(van_id) {
+    const res = await fetch(url + `vans/${van_id}/booked_dates`)
+    if (!res.ok) {
+        const error_obj = {
+            message: "error getting booked dates",
+            status: res.status
+        }
+        throw error_obj
+    }
+    const data = await res.json()
+    return data["booked_dates"]
+}
+
 // retrieve upcoming rental 
 export async function get_upcoming_rentals() {
     const jwt_token = localStorage.getItem("jwt_token")
@@ -285,7 +299,6 @@ export async function get_upcoming_rentals() {
     })
     const data = await res.json()
     if (data && data["success"] === "true"){
-        console.log(data)
         return data["upcoming_rentals_list"]
     }
 
@@ -298,6 +311,27 @@ export async function get_upcoming_rentals() {
         }
         return error_obj
     }
+}
+
+// cancel a trip that hasn't started yet
+export async function cancel_rental(rental_id) {
+    const jwt_token = localStorage.getItem("jwt_token")
+    const res = await fetch(url + `rentals/${rental_id}`, {
+        method: "DELETE",
+        headers: {
+            Authorization:  `Bearer ${jwt_token}`
+        }
+    })
+    const data = await res.json()
+
+    if (!res.ok) {
+        const error_obj = {
+            message: data["error"],
+            status: res.status
+        }
+        return error_obj
+    }
+    return data
 }
 
 // retrieval rental history by user id
@@ -313,7 +347,6 @@ export async function get_rental_history(){
     })
 
     const data = await res.json()
-    console.log(data, "get rental history api call")
     if (data && data["success"] === "true") {
         return data["rental history list"]
     }
@@ -345,7 +378,6 @@ export async function add_to_saved_vans(van_id) {
 
     const data = await res.json()
     if (data && data["success"] === "true") {
-        console.log("saving van", data)
         return data
     }
 
@@ -394,15 +426,12 @@ export async function get_all_vans_saved_by_user() {
         }
     })
     const data = await res.json()
-    console.log(data)
     if (data && data["success"] === "true") {
-        console.log(data)
         return data["saved_vans"]
     }
 
     if (!res.ok) {
         const error_msg = data["error"]
-        console.log("error_msg from line 320", error_msg)
 
         const error_obj = {
             message: error_msg,

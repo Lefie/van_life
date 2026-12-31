@@ -87,7 +87,7 @@ export default function Vans() {
     const ready = status === "ready"
 
     const summary = ready && shown.length > 0 &&
-        `${count(shown.length)}, from $${lowestPrice(shown)} a day.${type ? "" : " All recertified before each trip."}`
+        `${count(shown.length)}, from $${lowestPrice(shown)}/day.${type ? "" : " All recertified before each trip."}`
 
     return (
         <div className="vl page vanlist">

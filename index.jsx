@@ -23,10 +23,7 @@ import { UserLoginContext, UserLoginProvider } from './context/UserLoginContext'
 import { useContext } from 'react'
 import ReviewChart from './ui_components/ReviewChart'
 import IncomeChart from './ui_components/IncomeChart'
-import UserLayout from './pages/User/UserLayout'
-import UserDashboard from './pages/User/UserDashboard'
-import RentalHisotry from './pages/User/RentalHistory'
-import Upcoming from './pages/User/Upcoming'
+import Trips from './pages/Trips'
 import VanDetailsEdit from './pages/Host/VanDetailsEdit'
 import VanRegister from './pages/Host/VanRegister'
 import VansHostList from './pages/VansHostNameList'
@@ -66,11 +63,11 @@ function App() {
                   </Route>
                   <Route path="reviews" element={<Reviews/>} />
               </Route>
-                <Route path=":username" element={<UserLayout />}>
-                  <Route index element={<UserDashboard />} />
-                  <Route path="rental_history" element={<RentalHisotry />} />
-                  <Route path="upcoming_rental" element={<Upcoming />} />
-                <Route />
+              <Route path=":username" element={<Trips />}>
+                  <Route index element={null} />
+                  <Route path="upcoming_rental" element={null} />
+                  <Route path="saved" element={null} />
+                  <Route path="rental_history" element={null} />
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />

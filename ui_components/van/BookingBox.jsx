@@ -1,15 +1,16 @@
 import React, { useContext, useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
-import { book_rental } from "../../apis"
+import { book_rental, get_booked_dates } from "../../apis"
 import { UserLoginContext } from "../../context/UserLoginContext"
 import { Arrow } from "../landing/icons"
 import { isCalm } from "../landing/scroll"
 import Calendar from "./Calendar"
 import LoginDialog from "./LoginDialog"
-import { countDays, dayCount, dollars, fromISO, longDay, range, shortDay, toISO } from "./dates"
+import { countDays, dayCount, dollars, fromISO, isTaken, longDay, range, shortDay, toISO } from "./dates"
 import { ArrowBack, Card, Tick, Warning } from "./icons"
 
 const PROBLEMS = {
+    taken: "Some of those days are already booked, so this didn’t go through. Please pick new dates.",
     refused: "The booking didn’t go through, so nothing is booked. Your dates are still here.",
     offline: "We lost the connection, so we can’t tell if this was booked. Check your trips before you try again.",
     loggedOut: "You’ve been logged out, so nothing is booked. Log in to finish.",
@@ -28,6 +29,22 @@ export default function BookingBox({ van, trip, entry }) {
     const [paying, setPaying] = useState(false)
     const [problem, setProblem] = useState(null)
     const [asking, setAsking] = useState(false)
+
+    // Without this list the calendar can't cross out taken days, but the server still refuses them.
+    const [booked, setBooked] = useState([])
+    const [checks, setChecks] = useState(0)
+    useEffect(() => {
+        let current = true
+        get_booked_dates(van._id)
+            .then(list => { if (current) setBooked(list.map(trip => ({ first: fromISO(trip.start_date), last: fromISO(trip.end_date) }))) })
+            .catch(() => {})
+        return () => { current = false }
+    }, [van._id, checks])
+
+    // dates picked before the list arrived, for example before logging in, may be gone by now
+    useEffect(() => {
+        if ((step === "dates" || step === "review") && !paying && first && isTaken(booked, first, last ?? first)) pickAgain()
+    }, [booked])
 
     const days = first && last ? countDays(first, last) : 0
     const total = dollars(days * van.price)
@@ -59,6 +76,13 @@ export default function BookingBox({ van, trip, entry }) {
         else setAsking(true)
     }
 
+    function pickAgain() {
+        setFirst(null)
+        setLast(null)
+        goTo("dates")
+        setProblem("taken")
+    }
+
     function startOver() {
         setFirst(null)
         setLast(null)
@@ -73,6 +97,10 @@ export default function BookingBox({ van, trip, entry }) {
             const res = await book_rental({ van_id: van._id, startDate: toISO(first), endDate: toISO(last) })
             if (res?.success === "true") {
                 goTo("booked")
+                setChecks(n => n + 1)
+            } else if (res?.status === 409) {
+                pickAgain()
+                setChecks(n => n + 1)
             } else if (res?.status === 401) {
                 logout(false)
                 setProblem("loggedOut")
@@ -92,7 +120,7 @@ export default function BookingBox({ van, trip, entry }) {
     return (
         <div className="p mist booking" ref={box}>
             {step === "price" && <>
-                <p className={moved ? "swap" : ""}><span className="title">{dollars(van.price)}</span> <span className="quiet">a day</span></p>
+                <p className={moved ? "swap" : ""}><span className="title">{dollars(van.price)}</span><span className="quiet">/day</span></p>
                 {loginStatus && isHost
                     ? <p className="quiet">You’re signed in as a host. To rent a van, sign in as a traveler.</p>
                     : <button type="button" className={`btn ${moved ? "swap" : ""}`} onClick={begin}>Begin your trip <Arrow /></button>}
@@ -101,7 +129,8 @@ export default function BookingBox({ van, trip, entry }) {
             {step === "dates" && <div className="swap">
                 <button type="button" className="link plain" onClick={() => goTo("price")}><ArrowBack />Back to the van</button>
                 <h2 className="heading" tabIndex={-1}>When do you want to go?</h2>
-                <Calendar first={first} last={last} onChange={(a, b) => { setFirst(a); setLast(b) }} />
+                {problem === "taken" && <div className="msg no" role="alert"><Warning /><span>{PROBLEMS.taken}</span></div>}
+                <Calendar first={first} last={last} booked={booked} onChange={(a, b) => { setProblem(null); setFirst(a); setLast(b) }} />
                 <div className="sum" aria-live="polite">
                     <span>{!first ? "Pick your first day." : !last ? `${shortDay(first)}. Now pick your last day.` : range(first, last)}</span>
                     {days > 0 && <span className="amount">

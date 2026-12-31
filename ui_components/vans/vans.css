@@ -171,10 +171,6 @@
   white-space: nowrap;
 }
 
-.vanlist .cost>span {
-  display: block;
-}
-
 /* A shelf: the type on the left, five vans that scroll sideways */
 .vanlist .shelf {
   display: grid;
@@ -350,14 +346,13 @@
     display: block;
   }
 
-  .vanlist .all .name {
-    font-size: 18px;
+  .vanlist .all .cost {
+    display: block;
+    text-align: left;
   }
 
-  .vanlist .all .cost {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
+  .vanlist .all .name {
+    font-size: 18px;
   }
 }
 

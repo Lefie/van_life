@@ -79,7 +79,7 @@ export default function VansHost() {
                             <img src={van.imageUrl} />
                             <div className="single-van-desc">
                                 <p className="van-name">{van.name}</p> 
-                                <p>${van.price} / Day</p>
+                                <p>${van.price}/day</p>
                             </div>
 
                             <button className="host-edit-van-btn" 

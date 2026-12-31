@@ -267,7 +267,7 @@ body { margin: 0; }
 </div>
 <div class="spec"><div class="grid"><label class="field "><span>Email</span><input class="in" type="email" placeholder="you@example.com"></label>
 <label class="field "><span>Van name</span><input class="in is-focus" type="text" value="Modest Explorer"><small>This is how the field looks while typing.</small></label>
-<label class="field bad"><span>Price per day</span><input class="in" type="text" value="abc" aria-invalid="true"><small>Enter a number, such as 60.</small></label>
+<label class="field bad"><span>Price/day</span><input class="in" type="text" value="abc" aria-invalid="true"><small>Enter a number, such as 60.</small></label>
 <label class="field "><span>Type</span><select class="in"><option>Simple</option><option>Rugged</option><option>Luxury</option></select></label>
 <label class="field "><span>First day</span><input class="in" type="date" value="2027-06-12"></label>
 <label class="field "><span>Description</span><textarea class="in">Sleeps two, with a gas stove and a pop-up roof.</textarea></label>
@@ -287,19 +287,19 @@ body { margin: 0; }
 <section class="sec"><div class="lab"><h2 class="heading">Van card</h2><p>Photo first, then name and price. Cards sit 12 pixels apart.</p>
 </div>
 <div class="spec"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px"><div class="card"><a href="#"><img src="../assets/img5.png" alt="Green and white van beside a mountain lake" style="object-position:50% 60%"><div class="cap"><div><div class="name">Green Wonder</div>Rugged</div>
-<div class="r"><div class="name">$70</div>a day</div>
+<div class="r"><span class="name">$70</span>/day</div>
 </div>
 </a>
 <button type="button" class="heart" aria-pressed="false" aria-label="Save this van" style=""><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
 </div>
 <div class="card"><a href="#"><img src="../assets/img2.png" alt="Cream camper van with its roof raised, by the sea" style="object-position:50% 60%"><div class="cap"><div><div class="name">Modest Explorer</div>Simple</div>
-<div class="r"><div class="name">$60</div>a day</div>
+<div class="r"><span class="name">$60</span>/day</div>
 </div>
 </a>
 <button type="button" class="heart" aria-pressed="true" aria-label="Saved. Remove from saved vans" style=""><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
 </div>
 <div class="card"><a href="#"><img src="../assets/img3.png" alt="Red camper van on a hillside with hot air balloons" style="object-position:50% 60%"><div class="cap"><div><div class="name">Reliable Red</div>Luxury</div>
-<div class="r"><div class="name">$100</div>a day</div>
+<div class="r"><span class="name">$100</span>/day</div>
 </div>
 </a>
 <button type="button" class="heart" aria-pressed="false" aria-label="Save this van" style=""><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.300A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 9.500 1.700C21.500 12 19 15.500 12 20.500Z"/></svg></button>
@@ -326,12 +326,12 @@ body { margin: 0; }
 </section>
 <section class="sec"><div class="lab"><h2 class="heading">Lists</h2><p>For a host’s vans, trips and payments. A line above each row, no boxes.</p>
 </div>
-<div class="spec"><div><div class="rowitem"><img src="../assets/img6.png" alt="Blue and white camper van parked on grass"><div><div class="name">Beach Adventure</div>$80 a day</div>
+<div class="spec"><div><div class="rowitem"><img src="../assets/img6.png" alt="Blue and white camper van parked on grass"><div><div class="name">Beach Adventure</div>$80/day</div>
 <div style="display:flex;gap:10px"><button type="button" class="btn second sm" >Edit</button>
 <button type="button" class="btn danger sm" >Delete</button>
 </div>
 </div>
-<div class="rowitem"><img src="../assets/img1.png" alt="Beige camper van with a surfboard on its raised roof"><div><div class="name">Dreamfinder</div>$65 a day</div>
+<div class="rowitem"><img src="../assets/img1.png" alt="Beige camper van with a surfboard on its raised roof"><div><div class="name">Dreamfinder</div>$65/day</div>
 <div style="display:flex;gap:10px"><button type="button" class="btn second sm" >Edit</button>
 <button type="button" class="btn danger sm" >Delete</button>
 </div>

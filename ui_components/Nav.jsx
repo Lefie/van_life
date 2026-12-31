@@ -8,7 +8,7 @@ import { UserLoginContext } from "../context/UserLoginContext";
 
 
 export default function Nav() {
-    const {isHost, loginStatus, logout,getCurrentUser} = useContext(UserLoginContext)
+    const {isHost, home, loginStatus, logout,getCurrentUser} = useContext(UserLoginContext)
     console.log(loginStatus, "from nav")
   
     const current_user = getCurrentUser()
@@ -41,7 +41,7 @@ export default function Nav() {
     return (
         <>
         <div className="nav-bar">
-            <Link to="/"><img className="logo-img" src={logo} /> </Link>
+            <Link to={home}><img className="logo-img" src={logo} /> </Link>
             <div className={`menu_list`}>
                 {current_user &&  <NavLink style={({isActive}) => isActive ? styles : null} to={dash} >Dash</NavLink> }
                 <NavLink style={({isActive}) => isActive ? styles : null} to="vans">Our vans</NavLink>

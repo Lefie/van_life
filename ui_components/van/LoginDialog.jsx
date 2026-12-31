@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
 import { Close } from "./icons"
-import feltVan from "../../assets/felt-van.png"
+import feltVan from "../../assets/felt-vans/driving.png"
 
 // Asks visitors to log in without taking them off the van's page.
 // trip travels along to the login page, which sends people back here.

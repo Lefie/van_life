@@ -65,7 +65,7 @@ function VanTypes({ status, groups, open, second, onOpen, onSecond, onRetry }) {
                             <div className="bar">
                                 <div>
                                     <h3 className="heading">{typeName(group.type)}</h3>
-                                    <p className="sub">From ${group.min} a day</p>
+                                    <p className="sub">From ${group.min}/day</p>
                                 </div>
                                 {isOpen && <Link className="link" to={`/vans?type=${group.type}`}>All {group.type}</Link>}
                             </div>

@@ -7,7 +7,7 @@ export default function Pricing() {
     return (
         <>
          <div className="van-host-details-content">
-            <p className="pricing">${van.price} <span> / Day </span></p>
+            <p className="pricing">${van.price}<span>/day</span></p>
          </div>
         </>
     )

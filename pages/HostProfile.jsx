@@ -78,7 +78,7 @@ export default function HostProfile() {
                             <img className="van_img" src={van.imageUrl} alt={`van ${van._id}`} />
                             <div className="van-desc">
                                 <p className="van-name">{van.name}</p>
-                                <p className="van-price">${van.price} <span>/day</span></p>
+                                <p className="van-price">${van.price}<span>/day</span></p>
                             </div>
                              <FilterBtn name={van.type}  />
                         </NavLink>
@@ -111,7 +111,7 @@ const displayVan = filtered_vans.map(van => (
                 <img className="van_img" src={van.imageUrl} alt={`van ${van._id}`} />
                 <div className="van-desc">
                     <p className="van-name">{van.name}</p>
-                    <p className="van-price">${van.price} <span>/day</span></p>
+                    <p className="van-price">${van.price}<span>/day</span></p>
                 </div>
                 <FilterBtn name={van.type}  />
             </NavLink>

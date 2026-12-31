@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, useNavigationType } from "react-router-dom";
+import { Link, Navigate, useNavigationType } from "react-router-dom";
 import { UserLoginContext } from "../context/UserLoginContext";
 import { getVans } from "../apis";
 import SiteNav from "../ui_components/SiteNav";
@@ -16,8 +16,13 @@ import "../design-system/tokens.css";
 import "../design-system/components.css";
 import "../ui_components/landing/landing.css";
 
+// Only for people who are logged out. Anyone else goes to their own home.
 export default function Home() {
-    const { loginStatus, isHost, username } = useContext(UserLoginContext)
+    const { loginStatus, home } = useContext(UserLoginContext)
+    return loginStatus ? <Navigate to={home} replace /> : <Landing />
+}
+
+function Landing() {
     const arrival = useNavigationType()
 
     const [data, setData] = useState({ status: "loading", groups: [], wall: [] })
@@ -92,7 +97,7 @@ export default function Home() {
                                 {picked && <>
                                     <div aria-live="polite">
                                         <h2 className="display">{picked.name}</h2>
-                                        <p className="heading">{typeName(picked.type)}, ${picked.price} a day</p>
+                                        <p className="heading">{typeName(picked.type)}, ${picked.price}/day</p>
                                     </div>
                                     <div className="actions">
                                         <Link className="btn" to={`/vans/${picked._id}`}>See this van <Arrow /></Link>
@@ -120,7 +125,7 @@ export default function Home() {
                             <h2 className="title">Own a van?<br />Share the view.</h2>
                             <div>
                                 <p className="intro">Rent it to travelers while it’s parked at home. You set the daily price.</p>
-                                <Link className="btn light" to={loginStatus && isHost ? `/host/${username}/vans/van/new` : "/register"} state={loginStatus && isHost ? undefined : { host: true }}>List your van <Arrow /></Link>
+                                <Link className="btn light" to="/register" state={{ host: true }}>List your van <Arrow /></Link>
                             </div>
                         </div>
                         <div data-r="owner" className="vw">

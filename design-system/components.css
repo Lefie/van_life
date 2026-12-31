@@ -579,6 +579,23 @@
   }
 }
 
+/* three links and the logo on the smallest phones */
+@media(max-width:370px) {
+  .vl .top .nav {
+    gap: 0 10px;
+    padding: 0 8px;
+  }
+
+  .vl .top nav {
+    gap: 0 12px;
+    font-size: 16px;
+  }
+
+  .vl .top .logo {
+    font-size: 22px;
+  }
+}
+
 @media(prefers-reduced-motion:reduce) {
   .vl .btn,
   .vl .nav nav a:after,

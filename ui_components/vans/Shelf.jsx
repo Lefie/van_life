@@ -28,7 +28,7 @@ export default function Shelf({ type, vans }) {
             <div className="p mist label">
                 <div>
                     <h2 className="title" id={`shelf-${type}`}>{typeName(type)}</h2>
-                    <p>{ABOUT[type]} From ${lowestPrice(vans)} a day.</p>
+                    <p>{ABOUT[type]} From ${lowestPrice(vans)}/day.</p>
                 </div>
                 <div className="actions">
                     <Link className="btn second sm" to={`/vans?type=${type}`} aria-label={`See all ${vans.length} ${type} vans`}>See all {vans.length}</Link>

@@ -11,7 +11,7 @@ export default function VanCard({ van }) {
                 <span className="name">{van.name}</span>
                 <span className="cost">
                     <span className="name">${van.price}</span>
-                    <span className="quiet">a day</span>
+                    <span className="quiet">/day</span>
                 </span>
             </span>
         </Link>

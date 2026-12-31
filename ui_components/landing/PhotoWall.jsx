@@ -158,7 +158,7 @@ export default function PhotoWall({ status, vans, picked, onPick }) {
                                     tabIndex={copy ? -1 : 0}
                                     aria-hidden={copy > 0}
                                     aria-pressed={picked?._id === item._id}
-                                    aria-label={`${item.name}, ${typeName(item.type)}, $${item.price} a day`}
+                                    aria-label={`${item.name}, ${typeName(item.type)}, $${item.price}/day`}
                                     onClick={(e) => pick(e, lane, item)}
                                     onFocus={(e) => showFocused(e, lane)}
                                 >
